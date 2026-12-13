@@ -28,18 +28,25 @@ function museumNames(work) {
   return [...new Set([work, ...work.also].map((record) => record.museum))];
 }
 
-// Images load straight from the museum's server, or from Wikimedia Commons.
-// If the large one fails, the normal one is tried before giving up.
+// The copy of an image saved on this computer, if there is one, or else its own address.
+function imageAddress(work, url) {
+  return (url === work.image_large_url ? work.saved_image_large_url : work.saved_image_url) || url;
+}
+
+// Images load from this computer if saved, or else straight from the museum's server
+// or Wikimedia Commons. If the large one fails, the normal one is tried before giving up.
 function museumImage(work, url) {
+  const addresses = [url, work.image_url].flatMap((each) => [imageAddress(work, each), each]);
+  const untried = [...new Set(addresses)];
   const img = el("img", { alt: work.title, decoding: "async", draggable: false });
   img.addEventListener("error", () => {
-    if (img.src !== work.image_url) {
-      img.src = work.image_url;
+    if (untried.length) {
+      img.src = untried.shift();
     } else {
       img.replaceWith(el("span", { className: "no-image", textContent: "Image unavailable" }));
     }
   });
-  img.src = url;
+  img.src = untried.shift();
   return img;
 }
 

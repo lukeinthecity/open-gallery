@@ -289,7 +289,7 @@ function updateImages() {
       loadLarge(picture);
     } else if (!sharpen.has(picture) && picture.large) {
       picture.large = false;
-      if (picture.img) picture.img.src = picture.work.image_url;
+      if (picture.img) picture.img.src = imageAddress(picture.work, picture.work.image_url);
     }
   }
   reportSection();
@@ -298,7 +298,7 @@ function updateImages() {
 // Swap the sharp image in only once it has arrived, so the picture never goes blank.
 function loadLarge(picture) {
   const large = new Image();
-  large.src = picture.work.image_large_url;
+  large.src = imageAddress(picture.work, picture.work.image_large_url);
   large.decode().then(
     () => {
       if (picture.large && picture.img) picture.img.src = large.src;

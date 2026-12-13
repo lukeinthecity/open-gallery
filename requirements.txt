@@ -1,1 +1,2 @@
 pywebview==6.2.1
+bottle==0.13.5

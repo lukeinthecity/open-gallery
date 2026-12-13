@@ -36,9 +36,12 @@ def image_problem(url: str) -> str | None:
     return None if start.startswith(IMAGE_SIGNATURES) else "the server sent something that isn't an image"
 
 
+def is_slow(url: str) -> bool:
+    return (urlsplit(url).hostname or "").endswith("wikimedia.org")
+
+
 def get_image(url: str, size: int = -1) -> bytes:
-    host = urlsplit(url).hostname or ""
-    pause = WIKI_PAUSE if host.endswith("wikimedia.org") else 0.2
+    pause = WIKI_PAUSE if is_slow(url) else 0.2
     # The app's page is served from this address, and some servers refuse on that basis.
     return _get(url, {"Referer": "http://127.0.0.1/"}, pause, size)
 
@@ -53,8 +56,11 @@ def _get(url: str, headers: dict, pause: float, size: int = -1) -> bytes:
                 if not is_https(response.url):
                     raise OSError(f"sent on to an address that isn't secure: {response.url}")
                 body = response.read(MAX_BYTES + 1 if size < 0 else size)
+                missing = response.length  # what the server promised but hasn't sent
             if len(body) > MAX_BYTES:
                 raise OSError("the reply is too large")
+            if size < 0 and missing:
+                raise OSError("the reply was cut short")
             time.sleep(pause)
             return body
         except HTTPError as error:

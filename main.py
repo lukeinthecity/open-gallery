@@ -5,7 +5,7 @@ import time
 
 import webview
 
-from gallery import __version__, db, paths
+from gallery import __version__, db, images, pages, paths
 
 WEB_DIR = paths.PROGRAM_DIR / "web"
 
@@ -14,7 +14,11 @@ class Api:
     """Functions the page can call as window.pywebview.api.<name>()."""
 
     def list_works(self) -> list[dict]:
-        return db.list_works()
+        works = db.list_works()
+        for work in works:
+            for name in ("image_url", "image_large_url"):
+                work[f"saved_{name}"] = images.address(work[name])
+        return works
 
     def version(self) -> str:
         return __version__
@@ -23,7 +27,7 @@ class Api:
 def create_window() -> webview.Window:
     return webview.create_window(
         "Open Gallery",
-        url=str(WEB_DIR / "index.html"),
+        url=pages.create_app(WEB_DIR),
         js_api=Api(),
         width=1280,
         height=800,
