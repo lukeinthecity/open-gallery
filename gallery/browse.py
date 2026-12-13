@@ -35,13 +35,14 @@ PLACES = {
     "India": "india indian",
     "Iran": "iran iranian persia persian",
     "Iraq": "iraq iraqi assyrian babylonian mesopotamia",
-    "Italy": "italy italian",
+    "Italy": "italy italian etruria etruscan",
     "Japan": "japan japanese",
     "Korea": "korea korean",
     "Low Countries": "netherlands netherlandish dutch holland flanders flemish belgium belgian",
     "Mexico": "mexico mexican",
     "Nigeria": "nigeria nigerian yoruba",
     "Peru and the Andes": "peru peruvian andes andean",
+    "Poland": "poland polish",
     "Russia": "russia russian",
     "Spain": "spain spanish",
     "Switzerland": "switzerland swiss",
@@ -96,7 +97,9 @@ def _maker(work: Work) -> str:
     if not work.attribution:
         return UNNAMED
     name = re.split(r"[(,]", work.attribution[0])[0].strip()
-    name = re.sub(rf"^(?:made by|(?:{'|'.join(DOUBTS)})(?: to| by)?)\s+", "", name, flags=re.IGNORECASE)
+    # "Cabinet by Jacques Dubois" and "Painted decoration attributed to Charles-Nicolas Dodin".
+    name = re.sub(r"^[A-Z][a-z]+(?: [a-z]+)* (?:by|attributed to) (?:the )?", "", name)
+    name = re.sub(rf"^(?:made by|(?:{'|'.join(DOUBTS)})(?: to| by)?)\s+(?:the\s+)?", "", name, flags=re.IGNORECASE)
     return name or UNNAMED
 
 

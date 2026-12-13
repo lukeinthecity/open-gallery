@@ -1,6 +1,6 @@
 # Open Gallery user manual
 
-Version 0.1.0, updated 13 December 2026. The version is that of the app it describes.
+Version 0.2.0, updated 13 December 2026. The version is that of the app it describes. If the [Releases page](https://github.com/lukeinthecity/open-gallery/releases) still offers an older one, use the manual that was installed with it.
 
 - [Install, update and remove](#install-update-and-remove)
 - [The wall](#the-wall)
@@ -61,7 +61,7 @@ The app makes the period and place groups from the museums' dates and wording. W
 
 **Search** by typing in the box at the top. The wall then shows only the works that contain all your words. The search looks in titles, makers, places, dates, materials, descriptions, museums and museum numbers. Accents and capital letters don't matter. Clear the box to bring every work back.
 
-![A search for monet, showing 6 of 116 works](images/search.png)
+![A search for monet, showing 6 of 140 works](images/search.png)
 
 ## Read an entry
 
@@ -132,7 +132,7 @@ A match can't prove that the source is right. Copyright also differs between cou
 
 ## Sources
 
-This is the definitive list of where everything in the collection comes from. The collection has 116 works. A test in the project compares the numbers below with the collection, so the list can't fall behind it.
+This is the definitive list of where everything in the collection comes from. The collection has 140 works. A test in the project compares the numbers below with the collection, so the list can't fall behind it.
 
 ### Museums
 
@@ -141,6 +141,7 @@ Each work's title, maker, date, materials and credit line come from the museum t
 | Museum | Works | Open data service |
 | --- | --- | --- |
 | [The Cleveland Museum of Art](https://www.clevelandart.org/) | 59 | [Open Access API](https://openaccess-api.clevelandart.org/) |
+| [J. Paul Getty Museum](https://www.getty.edu/museum/) | 24 | [Museum collection data](https://data.getty.edu/museum/collection/docs/) |
 | [The Metropolitan Museum of Art](https://www.metmuseum.org/) | 24 | [Collection API](https://metmuseum.github.io/) |
 | [Art Institute of Chicago](https://www.artic.edu/) | 18 | [Public API](https://api.artic.edu/docs/) |
 | [Wellcome Collection](https://wellcomecollection.org/) | 15 | [Catalogue API](https://developers.wellcomecollection.org/docs/catalogue) |
@@ -160,6 +161,7 @@ These fill gaps that the museums' open data leaves, and are compared with the mu
 | Works held by | Works | Image from | Marked as |
 | --- | --- | --- | --- |
 | The Cleveland Museum of Art | 59 | The museum | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| J. Paul Getty Museum | 24 | The museum | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | The Metropolitan Museum of Art | 24 | The museum | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Art Institute of Chicago | 16 | Wikimedia Commons | Public domain |
 | Art Institute of Chicago | 2 | Wikimedia Commons | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
@@ -170,6 +172,7 @@ These fill gaps that the museums' open data leaves, and are compared with the mu
 | Works held by | Works | Text from | Licence |
 | --- | --- | --- | --- |
 | The Cleveland Museum of Art | 59 | The museum | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| J. Paul Getty Museum | 24 | The museum | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | The Metropolitan Museum of Art | 24 | Wikipedia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Art Institute of Chicago | 14 | The museum | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Art Institute of Chicago | 4 | The museum | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
@@ -177,6 +180,7 @@ These fill gaps that the museums' open data leaves, and are compared with the mu
 
 - **Wikipedia texts** are excerpts, and long ones are shortened. Each entry links to the exact version quoted, whose history lists its authors. If you reuse these texts, the licence asks you to credit them and share changes under the same terms.
 - **Wellcome's records** don't state a licence for their descriptions. Its websites say their content is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) except where otherwise noted.
+- **Getty's texts** are © J. Paul Getty Trust.
 - **Formatting** has been removed from the museums' texts.
 
 ### Ownership history
@@ -185,6 +189,8 @@ These fill gaps that the museums' open data leaves, and are compared with the mu
 | --- | --- | --- |
 | The Cleveland Museum of Art | 58 | The museum |
 | The Cleveland Museum of Art | 1 | None given |
+| J. Paul Getty Museum | 23 | The museum |
+| J. Paul Getty Museum | 1 | None given |
 | The Metropolitan Museum of Art | 14 | Wikidata |
 | The Metropolitan Museum of Art | 10 | None given |
 | Art Institute of Chicago | 18 | The museum |
@@ -196,4 +202,5 @@ These fill gaps that the museums' open data leaves, and are compared with the mu
 
 | Version | Date | Changes |
 | --- | --- | --- |
+| 0.2.0 | 13 December 2026 | Added the J. Paul Getty Museum to the sources |
 | 0.1.0 | 13 December 2026 | First version |

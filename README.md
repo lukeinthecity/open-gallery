@@ -10,6 +10,8 @@ Each entry gives the maker, ownership history, rights and a short description, w
 
 ![The entry for Twilight in the Wilderness by Frederic Edwin Church](docs/images/entry.png)
 
+Version 0.2.0 is in progress: see [what's next](docs/ROADMAP.md).
+
 ## Install
 
 You need 64-bit Windows 10 or 11 and an internet connection. It has been tested on Windows 11 only.

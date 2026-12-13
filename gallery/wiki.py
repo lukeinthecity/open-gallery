@@ -22,6 +22,7 @@ COLLECTIONS = {
     "cleveland": "Q657415",
     "chicago": "Q239303",
     "met": "Q160236",
+    "getty": "Q731126",
 }
 ANONYMOUS = "Q4233718"
 COLLECTION, INVENTORY_NUMBER, COPYRIGHT_STATUS = "P195", "P217", "P6216"
