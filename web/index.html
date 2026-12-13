@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Gallery</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="dom.js" defer></script>
+  <script src="entry.js" defer></script>
+  <script src="wall.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Open Gallery</h1>
+    <div id="arrange" role="group" aria-label="Arrange the wall by">
+      <button type="button" data-by="period" aria-pressed="true">Period</button>
+      <button type="button" data-by="place" aria-pressed="false">Place</button>
+      <button type="button" data-by="maker" aria-pressed="false">Maker</button>
+      <button type="button" data-by="museum" aria-pressed="false">Museum</button>
+    </div>
+    <input id="search" type="search" placeholder="Search titles, makers, places, text" aria-label="Search the gallery">
+    <span id="count" role="status"></span>
+  </header>
+  <aside>
+    <nav id="index" aria-label="Sections of the wall"></nav>
+    <button type="button" id="open-about" aria-haspopup="dialog">About</button>
+  </aside>
+  <main id="wall" aria-label="Gallery wall">
+    <div id="hang"></div>
+    <p id="message">Loading works…</p>
+    <div id="zoom" role="group" aria-label="Zoom">
+      <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+      <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+      <button type="button" id="zoom-all">Whole wall</button>
+    </div>
+  </main>
+  <dialog id="entry" aria-labelledby="entry-title"></dialog>
+  <dialog id="about" aria-labelledby="about-title">
+    <div class="info" tabindex="-1">
+      <div class="entry-bar"><button type="button" id="close-about">Close</button></div>
+      <h2 id="about-title">About Open Gallery</h2>
+      <p class="facts" id="about-facts"></p>
+
+      <h3>Why it exists</h3>
+      <p>Open Gallery gathers works that museums and libraries have opened up for everyone, and gives you room to look at them and read about them. It is inspired by the encyclopedia programs that came on a disc, where one entry led you to the next.</p>
+      <p>Every image shown here is marked as public domain, CC0 or Public Domain Mark by its source, so you can copy it, share it and reuse it. Works that come with conditions, such as non-commercial use only, are left out. So are works that Wikidata lists as copyrighted, even if the museum says otherwise.</p>
+
+      <h3>How the information is checked</h3>
+      <ul>
+        <li>Each record comes from the museum's own open data. Where that data says nothing, the entry tells you so and nothing is guessed.</li>
+        <li>Each record is then fetched again and compared with the saved one, section by section. The entry links to the source and gives the date.</li>
+        <li>Each image is requested to confirm that it loads.</li>
+        <li>Rights are compared with Wikidata and Wikimedia Commons, where they cover the work. Differences are shown in the entry.</li>
+        <li>Wikidata and Wikipedia fill gaps and are credited where they do. Works are matched to them by museum number or the museum's own link, never by title alone.</li>
+        <li>Records of the same work are merged into one entry.</li>
+      </ul>
+      <p>A match means the entry agreed with its source on that date. It can't prove that the source is right. The period and place groups are made by this program from the museums' dates and wording. Copyright also differs between countries, so check the museum's page before you rely on an entry.</p>
+
+      <h3>Made with Claude Code</h3>
+      <p>This program's code was written with Claude Code, an AI coding tool made by Anthropic, under a person's direction. It may contain mistakes. The descriptions of works were not written by AI for this program: they come from the museums and Wikipedia, as credited in each entry.</p>
+      <p>Open Gallery is independent. It is not affiliated with or endorsed by the museums, Wikimedia or Anthropic.</p>
+    </div>
+  </dialog>
+</body>
+</html>

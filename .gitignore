@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+
+# Build tools and results. Installers go on the Releases page.
+.tools/
+build/
+dist/
+
+# Temporary database files. data/gallery.db itself is the collection and is kept.
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Personal settings
+.claude/settings.local.json
+.env

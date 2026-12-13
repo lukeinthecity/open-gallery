@@ -1,0 +1,343 @@
+[
+ {
+  "source": "cleveland",
+  "source_id": "123964",
+  "museum": "The Cleveland Museum of Art",
+  "accession_number": "1944.473",
+  "title": "Adam and Eve",
+  "medium": "engraving",
+  "wikidata_id": "Q3898508",
+  "attribution": [
+   "Albrecht Dürer (German, 1471–1528)"
+  ],
+  "fingerprint": "b230ecd0ac58c94ecb4ec76fe6c76647a767ab6aaa4b8a669a6792e7e2c7c475"
+ },
+ {
+  "source": "cleveland",
+  "source_id": "135067",
+  "museum": "The Cleveland Museum of Art",
+  "accession_number": "1958.111",
+  "title": "Adam and Eve",
+  "medium": "engraving",
+  "wikidata_id": "Q3898508",
+  "attribution": [
+   "Albrecht Dürer (German, 1471–1528)"
+  ],
+  "fingerprint": "f230ecd0ec58c94ecb4fc767e6cfe645a767ab2eab4aca66da6692e7f2c7c675"
+ },
+ {
+  "source": "met",
+  "source_id": "336222",
+  "museum": "The Metropolitan Museum of Art",
+  "accession_number": "19.73.1",
+  "title": "Adam and Eve",
+  "medium": "Engraving",
+  "wikidata_id": "Q3898508",
+  "attribution": [
+   "Albrecht Dürer (German, Nuremberg 1471–1528 Nuremberg)"
+  ],
+  "fingerprint": "4126d0e0c4f8c97ccb4ec34ee7cee646b76ee54eca4eca66da66d2eee6cec666"
+ },
+ {
+  "source": "met",
+  "source_id": "363929",
+  "museum": "The Metropolitan Museum of Art",
+  "accession_number": "67.679.4",
+  "title": "Adam and Eve",
+  "medium": "Engraving",
+  "wikidata_id": "Q3898508",
+  "attribution": [
+   "Albrecht Dürer (German, Nuremberg 1471–1528 Nuremberg)"
+  ],
+  "fingerprint": "432ed020d4b0cc7ccb4ec34ee7cef64ed74ec54ecf4eca46da6edacee2cec66a"
+ },
+ {
+  "source": "met",
+  "source_id": "391122",
+  "museum": "The Metropolitan Museum of Art",
+  "accession_number": "33.79.9",
+  "title": "Adam and Eve",
+  "medium": "Engraving",
+  "wikidata_id": "Q3898508",
+  "attribution": [
+   "Albrecht Dürer (German, Nuremberg 1471–1528 Nuremberg)"
+  ],
+  "fingerprint": "d230eae0ac78c95ecb4ec76ee6cfe647a767ab0eab4aca66da66d2e6e2c6c675"
+ },
+ {
+  "source": "met",
+  "source_id": "391125",
+  "museum": "The Metropolitan Museum of Art",
+  "accession_number": "53.596.3",
+  "title": "Adam and Eve",
+  "medium": "Engraving",
+  "wikidata_id": "Q3898508",
+  "attribution": [
+   "After Albrecht Dürer (German, Nuremberg 1471–1528 Nuremberg)",
+   "After Albrecht Dürer"
+  ],
+  "fingerprint": "f220eaf0e63ec94ccb4ec72ec64fe645a76cab0e8a4aca62d266f2eef2c6c676"
+ },
+ {
+  "source": "met",
+  "source_id": "354635",
+  "museum": "The Metropolitan Museum of Art",
+  "accession_number": "20.46.4",
+  "title": "Clump of Trees with a Vista",
+  "medium": "Drypoint; second of two states",
+  "wikidata_id": null,
+  "attribution": [
+   "Rembrandt (Rembrandt van Rijn) (Dutch, Leiden 1606–1669 Amsterdam)"
+  ],
+  "fingerprint": "701ec876c75ec7cec3cec49ecc86f046f146f1c6e982f8d0b240d046cc8642d6"
+ },
+ {
+  "source": "met",
+  "source_id": "337491",
+  "museum": "The Metropolitan Museum of Art",
+  "accession_number": "29.100.939",
+  "title": "Cottage among Trees",
+  "medium": "Pen and brown ink, brush and brown wash, on paper washed with brown",
+  "wikidata_id": "Q29384825",
+  "attribution": [
+   "Rembrandt (Rembrandt van Rijn) (Dutch, Leiden 1606–1669 Amsterdam)"
+  ],
+  "fingerprint": "4526410ec10ee4b2dc62fb5efad2f686d9d6db02df82fd20d830cdb0cd5e5066"
+ },
+ {
+  "source": "cleveland",
+  "source_id": "141637",
+  "museum": "The Cleveland Museum of Art",
+  "accession_number": "1965.231",
+  "title": "Knight, Death, and the Devil",
+  "medium": "engraving",
+  "wikidata_id": "Q1755464",
+  "attribution": [
+   "Albrecht Dürer (German, 1471–1528)"
+  ],
+  "fingerprint": "e1e8f0daf066e460ed38cb228d62a474e2c6d2a6e6a6ede2dc63ceb2cca2b4b5"
+ },
+ {
+  "source": "met",
+  "source_id": "336223",
+  "museum": "The Metropolitan Museum of Art",
+  "accession_number": "43.106.2",
+  "title": "Knight, Death, and the Devil",
+  "medium": "Engraving",
+  "wikidata_id": null,
+  "attribution": [
+   "Albrecht Dürer (German, Nuremberg 1471–1528 Nuremberg)"
+  ],
+  "fingerprint": "e538d0ccd064f460ec38cb28d962e664e2ced386f4a6edc6c862c8b2c862d862"
+ },
+ {
+  "source": "met",
+  "source_id": "377282",
+  "museum": "The Metropolitan Museum of Art",
+  "accession_number": "19.73.110",
+  "title": "Knight, Death, and the Devil",
+  "medium": "Engraving",
+  "wikidata_id": "Q1755464",
+  "attribution": [
+   "Albrecht Dürer (German, Nuremberg 1471–1528 Nuremberg)"
+  ],
+  "fingerprint": "c1f8d0d87262ec60e8f8cb6a8b62a474eac6d286e686edc6d962c8b2c8e2bae5"
+ },
+ {
+  "source": "met",
+  "source_id": "399926",
+  "museum": "The Metropolitan Museum of Art",
+  "accession_number": "1982.1028",
+  "title": "La Vague, Marseille, ou le Mistral, Marseille (The Wave or the Mistral, Marseille)",
+  "medium": "Etching and drypoint printed in green ink",
+  "wikidata_id": null,
+  "attribution": [
+   "Henri Charles Guérard (French, Paris 1846–1897 Paris)"
+  ],
+  "fingerprint": "40064122512265346ed46c54631c619c6ccc6b9466b4664c74c465a44a126b8a"
+ },
+ {
+  "source": "cleveland",
+  "source_id": "108501",
+  "museum": "The Cleveland Museum of Art",
+  "accession_number": "1926.211",
+  "title": "Melencolia I",
+  "medium": "engraving",
+  "wikidata_id": "Q1362177",
+  "attribution": [
+   "Albrecht Dürer (German, 1471–1528)"
+  ],
+  "fingerprint": "dca6cd84cdcccaeede8cccc4ce64cee2e6eacda6ce47d644d4949831dc32d246"
+ },
+ {
+  "source": "met",
+  "source_id": "336228",
+  "museum": "The Metropolitan Museum of Art",
+  "accession_number": "43.106.1",
+  "title": "Melencolia I",
+  "medium": "Engraving",
+  "wikidata_id": "Q1362177",
+  "attribution": [
+   "Albrecht Dürer (German, Nuremberg 1471–1528 Nuremberg)"
+  ],
+  "fingerprint": "dc0ecd82cd8adecedd8cdcc4ce64ceeac64eddcece46d6c4d494d832df32d246"
+ },
+ {
+  "source": "met",
+  "source_id": "360018",
+  "museum": "The Metropolitan Museum of Art",
+  "accession_number": "19.73.85",
+  "title": "Melencolia I",
+  "medium": "Engraving; second state",
+  "wikidata_id": null,
+  "attribution": [
+   "Albrecht Dürer (German, Nuremberg 1471–1528 Nuremberg)"
+  ],
+  "fingerprint": "9da6cd8acda8deaedd8ccec4ce64ceeae74acd6ede47a6c4f4949831dd32b246"
+ },
+ {
+  "source": "met",
+  "source_id": "363472",
+  "museum": "The Metropolitan Museum of Art",
+  "accession_number": "2003.446.1",
+  "title": "Melencolia I",
+  "medium": "Engraving",
+  "wikidata_id": null,
+  "attribution": [
+   "Albrecht Dürer (German, Nuremberg 1471–1528 Nuremberg)"
+  ],
+  "fingerprint": "8db2cd82c9a8d6aed5acdde4ce64cee2e64acd8ede47b6c4e49c98309c33b642"
+ },
+ {
+  "source": "met",
+  "source_id": "391256",
+  "museum": "The Metropolitan Museum of Art",
+  "accession_number": "1984.1201.18",
+  "title": "Melencolia I",
+  "medium": "Engraving",
+  "wikidata_id": null,
+  "attribution": [
+   "Albrecht Dürer (German, Nuremberg 1471–1528 Nuremberg)"
+  ],
+  "fingerprint": "9d8ac98ac98cd6aed78eccc4ce64ceeae64acc6eda67b644e49c9831dd32b646"
+ },
+ {
+  "source": "met",
+  "source_id": "361864",
+  "museum": "The Metropolitan Museum of Art",
+  "accession_number": "66.618.13(1)",
+  "title": "The Knight and His Companion",
+  "medium": "Graphite",
+  "wikidata_id": null,
+  "attribution": [
+   "Sir John Tenniel (British, London 1820–1914 London)"
+  ],
+  "fingerprint": "401e403e406e5190598266e47644634c732c776c7c8471b454944cbc405c405c"
+ },
+ {
+  "source": "met",
+  "source_id": "685297",
+  "museum": "The Metropolitan Museum of Art",
+  "accession_number": "66.618.13(2)",
+  "title": "The Knight and His Companion",
+  "medium": "Wood engraving",
+  "wikidata_id": "Q97768188",
+  "attribution": [
+   "Sir John Tenniel (British, London 1820–1914 London)"
+  ],
+  "fingerprint": "5a92706a539879c86cecc8eaeceace8ec7966d2c794472d27c32745259ce6d28"
+ },
+ {
+  "source": "cleveland",
+  "source_id": "124094",
+  "museum": "The Cleveland Museum of Art",
+  "accession_number": "1944.95",
+  "title": "The Three Trees",
+  "medium": "etching and drypoint with roulette",
+  "wikidata_id": "Q79901727",
+  "attribution": [
+   "James Bretherton (British, 1844)",
+   "Copy after Rembrandt van Rijn (Dutch, 1606–1669)"
+  ],
+  "fingerprint": "4244c106c100c07ec03e800d88e8c9e8c990a1e088ea899edb9ed87adc16cce4"
+ },
+ {
+  "source": "cleveland",
+  "source_id": "142606",
+  "museum": "The Cleveland Museum of Art",
+  "accession_number": "1966.334",
+  "title": "The Three Trees",
+  "medium": "etching",
+  "wikidata_id": "Q80042452",
+  "attribution": [
+   "Rembrandt van Rijn (Dutch, 1606–1669)"
+  ],
+  "fingerprint": "8000c881c039c279809d884f98e9c9e9c990a1c088eb999e9b1a9a129c16cfcc"
+ },
+ {
+  "source": "met",
+  "source_id": "354633",
+  "museum": "The Metropolitan Museum of Art",
+  "accession_number": "29.107.31",
+  "title": "The Three Trees",
+  "medium": "Etching, engraving and drypoint",
+  "wikidata_id": null,
+  "attribution": [
+   "Rembrandt (Rembrandt van Rijn) (Dutch, Leiden 1606–1669 Amsterdam)"
+  ],
+  "fingerprint": "c60cc8c2e10bc07bc0bb806d88e9c9c0c99099c898ea999edb1ad852dfc6cfc0"
+ },
+ {
+  "source": "met",
+  "source_id": "45434",
+  "museum": "The Metropolitan Museum of Art",
+  "accession_number": "JP1847",
+  "title": "Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wave, from the series Thirty-six Views of Mount Fuji (Fugaku sanjūrokkei)",
+  "medium": "Woodblock print; ink and color on paper",
+  "wikidata_id": "Q28912605",
+  "attribution": [
+   "Katsushika Hokusai (Japanese, Tokyo (Edo) 1760–1849 Tokyo (Edo))"
+  ],
+  "fingerprint": "6216630a060e0c1e1c9e1c1e2c965492cca2c87c731985938ec6669dcf5be52c"
+ },
+ {
+  "source": "met",
+  "source_id": "56353",
+  "museum": "The Metropolitan Museum of Art",
+  "accession_number": "JP2972",
+  "title": "Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wave, from the series Thirty-six Views of Mount Fuji (Fugaku sanjūrokkei)",
+  "medium": "Woodblock print",
+  "wikidata_id": null,
+  "attribution": [
+   "Katsushika Hokusai (Japanese, Tokyo (Edo) 1760–1849 Tokyo (Edo))"
+  ],
+  "fingerprint": "c306c18ed20ecc1edc9edc1eac96cc9ecc86e24cf319c592de84ca99c576e68c"
+ },
+ {
+  "source": "met",
+  "source_id": "39799",
+  "museum": "The Metropolitan Museum of Art",
+  "accession_number": "JP2569",
+  "title": "Under the Wave off Kanagawa (Kanagawa oki nami ura), or The Great Wave, from the series Thirty-six Views of Mount Fuji (Fugaku sanjūrokkei)",
+  "medium": "Woodblock print; ink and color on paper",
+  "wikidata_id": null,
+  "attribution": [
+   "Katsushika Hokusai (Japanese, Tokyo (Edo) 1760–1849 Tokyo (Edo))"
+  ],
+  "fingerprint": "509a402a460e0c2e1c1c1c1c2c9e549accb2ca3c73198592cec4ce9dc773e48c"
+ },
+ {
+  "source": "met",
+  "source_id": "260975",
+  "museum": "The Metropolitan Museum of Art",
+  "accession_number": "1973.608.2.3",
+  "title": "[Valley of the Kings, Thebes]",
+  "medium": "Albumen silver print from glass negative",
+  "wikidata_id": null,
+  "attribution": [
+   "Francis Frith (British, Chesterfield, Derbyshire 1822–1898 Cannes, France)",
+   "Francis Frith and Company"
+  ],
+  "fingerprint": "406e407e41ce4786df32c93ce27cf268f022f636f236e12ae416f056c0d2c3ec"
+ }
+]

@@ -1,0 +1,73 @@
+"""Sharing rule, storage, and copying the collection for an installed app."""
+
+import tempfile
+import unittest
+from dataclasses import replace
+from pathlib import Path
+
+from gallery import db, paths
+from gallery.text import plain_text
+from gallery.work import OPEN_RIGHTS, Skip
+
+from . import make_work
+
+
+class SharingRule(unittest.TestCase):
+    def test_only_open_rights_are_accepted(self):
+        for rights in OPEN_RIGHTS:
+            make_work(rights=rights)
+        for rights in ("V&A terms of use", "CC BY-NC 4.0", "CC BY-ND 4.0", "", None):
+            with self.subTest(rights=rights), self.assertRaises(Skip):
+                make_work(rights=rights)
+
+
+class Text(unittest.TestCase):
+    def test_spaces_in_image_addresses_are_encoded_once(self):
+        work = make_work(image_url="https://x/a b%20c/!7,7/d.jpg")
+        self.assertEqual(work.image_url, "https://x/a%20b%20c/!7,7/d.jpg")
+        self.assertEqual(replace(work).image_url, work.image_url)
+
+    def test_html_becomes_plain_text(self):
+        self.assertEqual(plain_text("<p>A <em>fine</em> cup</p><p>B &amp;amp; C</p>"), "A fine cup\nB & C")
+        self.assertIsNone(plain_text("<p> </p>"))
+        self.assertIsNone(plain_text(None))
+
+
+class Database(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = Path(folder.name)
+        self.path = self.folder / "gallery.db"
+
+    def test_importing_twice_keeps_one_row(self):
+        db.save_works([make_work()], self.path)
+        db.save_works([make_work(title="New title")], self.path)
+        self.assertEqual([work["title"] for work in db.list_works(self.path)], ["New title"])
+
+    def test_a_check_counts_until_the_work_is_imported_again(self):
+        work = make_work(fetched_at="2026-01-01T00:00:00+00:00")
+        db.save_works([work], self.path)
+        self.assertIsNone(db.list_works(self.path)[0]["check"])
+        db.save_check(work, {"checked_at": "2026-01-02T00:00:00+00:00", "error": None}, self.path)
+        self.assertIsNotNone(db.list_works(self.path)[0]["check"])
+        db.save_works([replace(work, fetched_at="2026-01-03T00:00:00+00:00")], self.path)
+        self.assertIsNone(db.list_works(self.path)[0]["check"])
+
+    def test_removing_a_work(self):
+        db.save_works([make_work(1), make_work(2)], self.path)
+        db.remove_work(make_work(1), self.path)
+        self.assertEqual([work["source_id"] for work in db.list_works(self.path)], ["2"])
+
+    def test_the_shipped_collection_is_copied_once_and_replaced_when_it_changes(self):
+        shipped, user = self.folder / "shipped.db", self.folder / "user" / "gallery.db"
+        db.save_works([make_work(1)], shipped)
+        self.assertTrue(paths.install_collection(shipped, user))
+        self.assertFalse(paths.install_collection(shipped, user))
+        db.save_works([make_work(2)], shipped)
+        self.assertTrue(paths.install_collection(shipped, user))
+        self.assertEqual(len(db.list_works(user)), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
