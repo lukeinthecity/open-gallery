@@ -5,9 +5,9 @@ Its open data has no description or provenance fields; wiki.py fills some gaps.
 
 from collections.abc import Iterator
 
-from .fetch import get_json, is_https
+from .fetch import get_json
 from .text import plain_text
-from .work import CC0_NOTE, CC0_URL, Skip, Work
+from .work import CC0_NOTE, CC0_URL, Skip, Work, is_https
 
 API = "https://collectionapi.metmuseum.org/public/collection"
 MUSEUM = "The Metropolitan Museum of Art"

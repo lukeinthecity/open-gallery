@@ -12,7 +12,7 @@ from urllib.parse import quote
 
 from .fetch import MAX_TRIES, WIKI_PAUSE, get_json
 from .text import plain_text
-from .work import OPEN_RIGHTS, Work
+from .work import OPEN_RIGHTS, Work, is_https
 
 WIKIDATA = "https://www.wikidata.org/w/api.php"
 WIKIPEDIA = "https://en.wikipedia.org/w/api.php"
@@ -175,7 +175,7 @@ def _add_links(works: list[Work], entities: dict) -> dict[str, str | None]:
     large = _commons_files(set(borrowers.values()), 1920)
     for work in works:
         file = borrowers.get(work.source_id) if not work.image_url else None
-        if file:
+        if file and is_https(infos[file]["thumburl"]) and is_https(large[file]["thumburl"]):
             work.image_url = infos[file]["thumburl"]
             work.image_large_url = large[file]["thumburl"]
             work.image_width, work.image_height = infos[file]["width"], infos[file]["height"]
@@ -186,7 +186,7 @@ def _add_links(works: list[Work], entities: dict) -> dict[str, str | None]:
         links = []
         articles = {
             match[1]: link["url"] for site, link in sitelinks.items()
-            if (match := re.fullmatch(r"(?!commons|species|wikidata|meta)(\w+)wiki", site))
+            if (match := re.fullmatch(r"(?!commons|species|wikidata|meta)(\w+)wiki", site)) and is_https(link["url"])
         }
         if "en" in articles:
             links.append({"label": "Wikipedia article", "url": articles["en"]})

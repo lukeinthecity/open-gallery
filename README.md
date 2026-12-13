@@ -40,10 +40,10 @@ A match means the entry agreed with its source on the date shown. It can't prove
 
 ## Run it from the code
 
-You need Windows and Python 3.12. In PowerShell, from this folder:
+You need Windows and Python 3.14. In PowerShell, from this folder:
 
 ```powershell
-py -3.12 -m venv .venv
+py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe main.py
 ```

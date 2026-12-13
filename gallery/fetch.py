@@ -8,12 +8,14 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 from . import __version__
+from .work import is_https
 
 HEADERS = {"User-Agent": f"OpenGallery/{__version__} (desktop art gallery)"}
 # Wikimedia limits clients that give no contact details to about 10 requests a minute.
 WIKI_PAUSE = 6.5
 MAX_TRIES = 4
 MAX_WAIT = 120
+MAX_BYTES = 50_000_000  # far more than any record or image the app uses
 IMAGE_SIGNATURES = (b"\xff\xd8\xff", b"\x89PNG", b"GIF8", b"RIFF")
 
 
@@ -43,10 +45,16 @@ def get_image(url: str, size: int = -1) -> bytes:
 
 def _get(url: str, headers: dict, pause: float, size: int = -1) -> bytes:
     """GET, then pause. Waits as told when a server says to slow down."""
+    if not is_https(url):
+        raise OSError(f"not a secure address: {url}")
     for attempt in range(1, MAX_TRIES + 1):
         try:
             with urlopen(Request(url, headers=HEADERS | headers), timeout=60) as response:
-                body = response.read(size)
+                if not is_https(response.url):
+                    raise OSError(f"sent on to an address that isn't secure: {response.url}")
+                body = response.read(MAX_BYTES + 1 if size < 0 else size)
+            if len(body) > MAX_BYTES:
+                raise OSError("the reply is too large")
             time.sleep(pause)
             return body
         except HTTPError as error:
@@ -59,7 +67,3 @@ def _get(url: str, headers: dict, pause: float, size: int = -1) -> bytes:
             print(f"  Server asked us to slow down; waiting {wait}s.")
             time.sleep(wait)
     raise AssertionError("unreachable")
-
-
-def is_https(url: str | None) -> bool:
-    return bool(url) and url.startswith("https://")

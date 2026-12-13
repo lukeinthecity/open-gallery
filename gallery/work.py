@@ -8,6 +8,11 @@ from urllib.parse import quote
 # Non-commercial and no-derivatives terms don't qualify.
 OPEN_RIGHTS = ("CC0", "Public domain", "Public Domain Mark")
 
+# Every address a record brings with it. They are opened by the app or the browser.
+URL_FIELDS = (
+    "image_url", "image_large_url", "page_url", "record_url", "rights_url", "blurb_url", "blurb_license_url",
+)
+
 URL_CHARACTERS = "%:/?#[]@!$&'()*+,;="
 
 CC0_URL = "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -16,6 +21,10 @@ CC0_NOTE = "Free to use for any purpose, no permission needed."
 
 class Skip(Exception):
     """Raised when a record can't be shown; the message says why."""
+
+
+def is_https(url: str | None) -> bool:
+    return bool(url) and url.startswith("https://")
 
 
 def now() -> str:
@@ -61,6 +70,9 @@ class Work:
     def __post_init__(self):
         if self.rights not in OPEN_RIGHTS:
             raise Skip(f"not open for sharing: {self.rights}")
+        for url in [getattr(self, name) for name in URL_FIELDS] + [link["url"] for link in self.wiki_links]:
+            if url and not is_https(url):
+                raise Skip(f"not a secure address: {url}")
         # Some museums' addresses contain raw spaces. "%" is safe: the rest is already encoded.
         self.image_url = quote(self.image_url, safe=URL_CHARACTERS)
         if self.image_large_url:

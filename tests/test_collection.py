@@ -4,10 +4,11 @@ import tempfile
 import unittest
 from dataclasses import replace
 from pathlib import Path
+from unittest.mock import MagicMock, patch
 
-from gallery import db, paths
+from gallery import db, fetch, paths
 from gallery.text import plain_text
-from gallery.work import OPEN_RIGHTS, Skip
+from gallery.work import OPEN_RIGHTS, URL_FIELDS, Skip
 
 from . import make_work
 
@@ -19,6 +20,33 @@ class SharingRule(unittest.TestCase):
         for rights in ("V&A terms of use", "CC BY-NC 4.0", "CC BY-ND 4.0", "", None):
             with self.subTest(rights=rights), self.assertRaises(Skip):
                 make_work(rights=rights)
+
+
+class SecureAddresses(unittest.TestCase):
+    def test_records_with_other_addresses_are_refused(self):
+        for field in URL_FIELDS:
+            for url in ("http://example.org/", "file:///C:/x", "javascript:alert(1)"):
+                with self.subTest(field=field, url=url), self.assertRaises(Skip):
+                    make_work(**{field: url})
+        with self.assertRaises(Skip):
+            make_work(wiki_links=[{"label": "x", "url": "http://example.org/"}])
+
+    def test_only_secure_addresses_are_fetched(self):
+        with patch("gallery.fetch.urlopen") as urlopen, self.assertRaises(OSError):
+            fetch.get_image("file:///C:/x")
+        urlopen.assert_not_called()
+
+    def test_insecure_redirects_and_huge_replies_are_refused(self):
+        for url, body in (("http://example.org/", b"x"), ("https://example.org/", b"12345")):
+            reply = MagicMock(url=url)
+            reply.__enter__.return_value = reply
+            reply.__exit__.return_value = False
+            reply.read.return_value = body
+            with (
+                self.subTest(url=url), patch("gallery.fetch.urlopen", return_value=reply),
+                patch("gallery.fetch.MAX_BYTES", 4), self.assertRaises(OSError),
+            ):
+                fetch.get_image("https://example.org/")
 
 
 class Text(unittest.TestCase):
