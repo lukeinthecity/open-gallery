@@ -4,13 +4,14 @@ import tempfile
 import unittest
 from dataclasses import replace
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
+from urllib.request import Request
 
 from gallery import db, fetch, paths
 from gallery.text import plain_text
 from gallery.work import OPEN_RIGHTS, URL_FIELDS, Skip
 
-from . import make_work
+from . import Reply, make_work
 
 
 class SharingRule(unittest.TestCase):
@@ -38,15 +39,42 @@ class SecureAddresses(unittest.TestCase):
 
     def test_insecure_redirects_and_huge_replies_are_refused(self):
         for url, body in (("http://example.org/", b"x"), ("https://example.org/", b"12345")):
-            reply = MagicMock(url=url)
-            reply.__enter__.return_value = reply
-            reply.__exit__.return_value = False
-            reply.read.return_value = body
             with (
-                self.subTest(url=url), patch("gallery.fetch.urlopen", return_value=reply),
+                self.subTest(url=url), patch("gallery.fetch.urlopen", return_value=Reply(body, url)),
                 patch("gallery.fetch.MAX_BYTES", 4), self.assertRaises(OSError),
             ):
                 fetch.get_image("https://example.org/")
+
+    def test_no_step_of_a_redirect_may_be_insecure(self):
+        request = Request("https://example.org/")
+        follow = fetch._SecureRedirects().redirect_request
+        for url in ("http://example.org/", "file:///C:/x", "ftp://example.org/x"):
+            with self.subTest(url=url), self.assertRaises(OSError):
+                follow(request, None, 302, "Found", {}, url)
+        self.assertEqual(follow(request, None, 302, "Found", {}, "https://example.org/b").full_url, "https://example.org/b")
+
+
+class DataFiles(unittest.TestCase):
+    FILE = "\ufeffid,title\r\n1,\"A cup,\nwith a lid\"\r\n2,Caf\u00e9\r\n".encode()
+
+    def rows(self, reply, **limits):
+        with patch.multiple("gallery.fetch", urlopen=lambda *_, **__: reply, **limits):
+            return list(fetch.get_rows("https://example.org/works.csv"))
+
+    def test_rows_are_read_by_column_name(self):
+        self.assertEqual(self.rows(Reply(self.FILE)), [
+            {"id": "1", "title": "A cup,\nwith a lid"}, {"id": "2", "title": "Caf\u00e9"},
+        ])
+
+    def test_half_a_file_or_one_of_unknown_or_huge_size_is_refused(self):
+        for reply, limits in (
+            (Reply(self.FILE, promised=len(self.FILE) + 9), {}),
+            (Reply(self.FILE, promised=None), {}),
+            (Reply(self.FILE), {"MAX_FILE_BYTES": 10}),
+            (Reply(self.FILE, "http://example.org/works.csv"), {}),
+        ):
+            with self.subTest(promised=reply.promised, limits=limits), self.assertRaises(OSError):
+                self.rows(reply, **limits)
 
 
 class Text(unittest.TestCase):

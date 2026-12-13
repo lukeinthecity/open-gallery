@@ -9,7 +9,7 @@ The user manual has the definitive list of sources, with their licences:
 
 Each entry in the app also names its own sources and links to them.
 
-The app contains no artwork images: they load from their sources. The screenshots in `docs/images` do show works from the collection. All of those are marked CC0, public domain or Public Domain Mark.
+The app contains no artwork images: they load from their sources and, if you choose so in Settings, are saved from there to your computer. The screenshots in `docs/images` do show works from the collection. All of those are marked CC0, public domain or Public Domain Mark.
 
 ## Software
 

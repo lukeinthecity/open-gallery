@@ -117,15 +117,14 @@ aside {
 
 #program {
   display: flex;
+  padding: 0 8px;
   border-top: 1px solid var(--wall-edge);
 }
 
 #program button {
-  flex: 1;
-  padding: 12px 20px;
+  padding: 12px;
   border: 0;
   background: none;
-  text-align: left;
 }
 
 #program button:hover {
@@ -354,6 +353,10 @@ aside {
   margin-bottom: 10px;
 }
 
+.notice p:empty {
+  display: none;
+}
+
 .notice b,
 .notice th {
   font-weight: 600;
@@ -363,6 +366,70 @@ aside {
   padding: 3px 24px 3px 0;
   text-align: left;
   white-space: nowrap;
+}
+
+/* Settings */
+
+.choice {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 6px;
+  line-height: 1.45;
+}
+
+.choice input {
+  flex: none;
+  accent-color: var(--link);
+}
+
+#image-sizes {
+  margin: 12px 0 14px;
+  padding: 0 0 0 24px;
+  border: 0;
+}
+
+#image-sizes legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-weight: 600;
+}
+
+#image-sizes:has(:disabled) {
+  color: var(--quiet);
+}
+
+#image-status {
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+#image-progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin: 8px 0 12px;
+  accent-color: var(--link);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+
+.actions:not(:has(button:not([hidden]))) {
+  display: none;
+}
+
+.actions button {
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.actions button:hover {
+  border-color: var(--link);
 }
 
 #entry[open] {

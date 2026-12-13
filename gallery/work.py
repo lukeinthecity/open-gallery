@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 # Only images anyone may copy, share and reuse, with no conditions, are allowed.
 # Non-commercial and no-derivatives terms don't qualify.
@@ -25,6 +25,13 @@ class Skip(Exception):
 
 def is_https(url: str | None) -> bool:
     return bool(url) and url.startswith("https://")
+
+
+def names_a_server(url: str) -> bool:
+    try:
+        return bool(urlsplit(url).hostname)
+    except ValueError:  # such as an unclosed "["
+        return False
 
 
 def now() -> str:
@@ -73,6 +80,8 @@ class Work:
         for url in [getattr(self, name) for name in URL_FIELDS] + [link["url"] for link in self.wiki_links]:
             if url and not is_https(url):
                 raise Skip(f"not a secure address: {url}")
+            if url and not names_a_server(url):
+                raise Skip(f"not a usable address: {url}")
         # Some museums' addresses contain raw spaces. "%" is safe: the rest is already encoded.
         self.image_url = quote(self.image_url, safe=URL_CHARACTERS)
         if self.image_large_url:

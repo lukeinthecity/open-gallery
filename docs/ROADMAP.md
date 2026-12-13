@@ -1,20 +1,20 @@
 # What's next
 
-Open Gallery 0.2.0 is in progress. The newest installer is on the [Releases page](https://github.com/lukeinthecity/open-gallery/releases).
+Open Gallery 0.2.0 is the newest version. Its installer is on the [Releases page](https://github.com/lukeinthecity/open-gallery/releases).
 
-## Done for 0.2.0
+## Done in 0.2.0
 
-- The J. Paul Getty Museum, with 24 works
-- The code to keep copies of images on the computer (`gallery/images.py`). Nothing uses it to save images yet.
-- The app's own local server (`gallery/pages.py`), which answers only to this computer
-
-## Still to do for 0.2.0
-
-1. **Rijksmuseum.** Its [data services](https://data.rijksmuseum.nl/) need no key. Images are marked Public Domain Mark or CC0 in each record. Only some works have an English description, and none of the 13 sampled had ownership history.
-2. **National Gallery of Art, Washington.** Its [open data](https://github.com/NationalGalleryOfArt/opendata) is a set of CC0 files. `published_images.csv` says which images are open. It has ownership history but no descriptions, so those would come from Wikipedia, which covers few of its works.
-3. **A Settings button** to keep images on the computer: on or off, normal or large images, progress, space used, and deleting them. Off by default. Saving must stop promptly when switched off, and unused copies must be removed after a collection update.
-4. **A security check** of that switch, as it lets the installed app download files.
-5. **Help and About** updated for it, then the release.
+- Three more museums: the J. Paul Getty Museum, the Rijksmuseum and the National Gallery of Art, Washington. The collection grew from 116 works to 215. The manual has the [list of sources](MANUAL.md#sources).
+- **Settings**, to keep copies of the images on the computer so that the gallery works without the internet: on or off, normal or large images, progress, space used, and deleting them. It is off until switched on. Saving stops within a moment of being switched off, and copies that an updated collection no longer uses are removed.
+- The app's own local server (`gallery/pages.py`), which answers only to this computer.
+- A security check of that switch, as it lets the installed app download files. It led to these changes:
+  - The page can call six functions of the app and reach nothing else. None of them takes an address or a file name.
+  - The window shows no page but the app's own, even if a file or link is dropped on it.
+  - Every step of a redirect must be secure, not only the last.
+  - Only files that the app made are ever deleted.
+  - Saving leaves 500 MB of the disk free, and gives up on a server that sends too slowly.
+  - One bad address or odd reply fails by itself and no longer stops the rest.
+- Help, About and the manual updated for all of this.
 
 ## To decide
 
@@ -24,3 +24,9 @@ Open Gallery 0.2.0 is in progress. The newest installer is on the [Releases page
 
 - Windows 10, and computers without Microsoft Edge WebView2
 - Updating from 0.1.0 to a newer version
+- Keeping images while two windows of the app are open at once
+
+## Known limits
+
+- Checking the National Gallery of Art's works downloads its data files each time, about 220 MB.
+- The Rijksmuseum gives some places and makers' notes in Dutch only, such as "Neurenberg".

@@ -27,18 +27,21 @@ PERIODS = [
 PLACES = {
     "Austria": "austria austrian vienna",
     "Britain": "britain british england english scotland scottish wales welsh london",
-    "China": "china chinese",
+    "China": "china chinese shanxi",
     "Egypt": "egypt egyptian",
     "France": "france french paris saint-rémy-de-provence",
     "Germany": "germany german",
     "Greece": "greece greek crete cretan",
-    "India": "india indian",
+    "India": "india indian tamil",
     "Iran": "iran iranian persia persian",
     "Iraq": "iraq iraqi assyrian babylonian mesopotamia",
-    "Italy": "italy italian etruria etruscan",
+    "Italy": "italy italian etruria etruscan florence",
     "Japan": "japan japanese",
     "Korea": "korea korean",
-    "Low Countries": "netherlands netherlandish dutch holland flanders flemish belgium belgian",
+    "Low Countries": (
+        "netherlands netherlandish dutch holland flanders flemish belgium belgian"
+        " amsterdam antwerp brussels delft haarlem hague leiden utrecht"
+    ),
     "Mexico": "mexico mexican",
     "Nigeria": "nigeria nigerian yoruba",
     "Peru and the Andes": "peru peruvian andes andean",

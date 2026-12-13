@@ -7,8 +7,10 @@ __pycache__/
 build/
 dist/
 
-# Copies of images, which are kept only on this computer.
+# Copies of images and the choices made in Settings, which are kept only on this computer.
 data/images/
+data/settings.json
+data/settings.new
 
 # Temporary database files. data/gallery.db itself is the collection and is kept.
 *.db-journal

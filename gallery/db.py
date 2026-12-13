@@ -1,4 +1,4 @@
-"""Local store of text records and image links. No image files are saved."""
+"""Local store of text records and image links. Image files are not kept here (see images.py)."""
 
 import json
 import sqlite3
@@ -101,6 +101,11 @@ def load_works(path: Path = DB_PATH) -> list[Work]:
             values[column] = json.loads(values[column])
         works.append(Work(**values))
     return works
+
+
+def shown_works(path: Path = DB_PATH) -> list[Work]:
+    """The record each entry is shown from. Only these have their images on the page."""
+    return [work for work, _ in group(load_works(path), load_fingerprints(path))]
 
 
 def list_works(path: Path = DB_PATH) -> list[dict]:

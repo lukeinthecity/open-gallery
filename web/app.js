@@ -128,7 +128,7 @@ document.getElementById("arrange").addEventListener("click", (event) => {
   if (by) setArrangement(by);
 });
 
-for (const name of ["about", "help"]) {
+for (const name of ["about", "help", "settings"]) {
   const notice = document.getElementById(name);
   document.getElementById(`open-${name}`).addEventListener("click", () => {
     notice.showModal();
@@ -151,6 +151,11 @@ function describeCollection(version) {
   ].join(" · ");
 }
 
+// A file or link dropped on the window would otherwise open in place of the gallery.
+for (const type of ["dragover", "drop"]) {
+  window.addEventListener(type, (event) => event.preventDefault());
+}
+
 let searchTimer = 0;
 searchInput.addEventListener("input", () => {
   clearTimeout(searchTimer);
@@ -167,6 +172,15 @@ new ResizeObserver(() => {
   resizeTimer = setTimeout(() => (whole ? update() : setView(wall.view)), 150);
 }).observe(wallElement);
 
+// Note which images have a copy on this computer (see imageAddress in dom.js).
+async function useSavedImages() {
+  const saved = await window.pywebview.api.saved_images();
+  for (const work of gallery.works) {
+    work.saved_image_url = saved[work.image_url] ?? null;
+    work.saved_image_large_url = saved[work.image_large_url] ?? null;
+  }
+}
+
 async function start() {
   try {
     gallery.works = await window.pywebview.api.list_works();
@@ -174,6 +188,7 @@ async function start() {
       work.searchText = searchText(work);
       gallery.byKey.set(work.key, work);
     }
+    await useSavedImages();
     update();
     describeCollection(await window.pywebview.api.version());
   } catch (error) {

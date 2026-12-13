@@ -12,6 +12,7 @@
   <script src="entry.js" defer></script>
   <script src="wall.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="settings.js" defer></script>
 </head>
 <body>
   <header>
@@ -30,6 +31,7 @@
     <div id="program">
       <button type="button" id="open-about" aria-haspopup="dialog">About</button>
       <button type="button" id="open-help" aria-haspopup="dialog">Help</button>
+      <button type="button" id="open-settings" aria-haspopup="dialog">Settings</button>
     </div>
   </aside>
   <main id="wall" aria-label="Gallery wall">
@@ -87,11 +89,37 @@
         <tr><th scope="row">Esc</th><td>Close an entry, Help or About</td></tr>
       </table>
 
+      <h3>Use the gallery without the internet</h3>
+      <p>Choose <b>Settings</b> at the bottom left, then <b>Keep copies of the images on this computer</b>. The app saves the images in the background and shows how far it has got. When it has finished, the gallery works without the internet. You can switch this off, or delete the copies, in the same place.</p>
+
       <h3>If images don't appear</h3>
-      <p>Images come from the museums and Wikimedia Commons, so you need an internet connection. “Image unavailable” means that one couldn't be loaded. Check your connection, then close the app and open it again. The text of every entry works without the internet.</p>
+      <p>Images come from the museums and Wikimedia Commons, so you need an internet connection unless you have kept copies of them. “Image unavailable” means that one couldn't be loaded. Check your connection, then close the app and open it again. The text of every entry works without the internet.</p>
 
       <h3>Read more</h3>
       <p>The full manual, with the list of sources, is in the Start menu as <b>Open Gallery Manual</b>.</p>
+    </div>
+  </dialog>
+  <dialog id="settings" class="notice" aria-labelledby="settings-title">
+    <div class="info" tabindex="-1">
+      <div class="entry-bar"><button type="button" id="close-settings">Close</button></div>
+      <h2 id="settings-title">Settings</h2>
+
+      <h3>Images on this computer</h3>
+      <p>Images normally load from the museums and Wikimedia Commons as you look at them. Open Gallery can keep copies on this computer instead. They then appear sooner, and the gallery works without the internet.</p>
+      <label class="choice"><input type="checkbox" id="keep-images"> Keep copies of the images on this computer</label>
+      <fieldset id="image-sizes">
+        <legend>Which images to keep</legend>
+        <label class="choice"><input type="radio" name="image-size" value="normal"> Normal images, as shown on the wall</label>
+        <label class="choice"><input type="radio" name="image-size" value="large"> Large images too, as shown close up and in entries. These need much more space.</label>
+      </fieldset>
+      <p id="image-status" role="status">Checking…</p>
+      <p id="image-count"></p>
+      <progress id="image-progress" aria-label="Images saved so far" hidden></progress>
+      <p class="actions">
+        <button type="button" id="retry-images" hidden>Try again</button>
+        <button type="button" id="delete-images" hidden>Delete the saved images</button>
+      </p>
+      <p class="source">Saving carries on in the background while the app is open, and picks up where it stopped the next time. Switching it off keeps the copies already saved. Removing Open Gallery from the computer deletes them.</p>
     </div>
   </dialog>
   <dialog id="about" class="notice" aria-labelledby="about-title">
@@ -114,6 +142,10 @@
         <li>Records of the same work are merged into one entry.</li>
       </ul>
       <p>A match means the entry agreed with its source on that date. It can't prove that the source is right. The period and place groups are made by this program from the museums' dates and wording. Copyright also differs between countries, so check the museum's page before you rely on an entry.</p>
+
+      <h3>What it does on your computer</h3>
+      <p>The text of the collection is installed with the app. Images load from the museums and Wikimedia Commons as you look at them. Nothing more is saved unless you choose <b>Keep copies of the images on this computer</b> in Settings, which is off to begin with. The copies are then kept in the app's own folder, and removing the app deletes them.</p>
+      <p>Open Gallery collects no information about you. The museums and Wikimedia Commons see your internet address when an image loads, as any website does.</p>
 
       <h3>Made with Claude Code</h3>
       <p>This program's code was written with Claude Code, an AI coding tool made by Anthropic, under a person's direction. It may contain mistakes. The descriptions of works were not written by AI for this program: they come from the museums and Wikipedia, as credited in each entry.</p>

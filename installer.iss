@@ -48,7 +48,7 @@ Name: "{autodesktop}\Open Gallery"; Filename: "{app}\OpenGallery.exe"; Tasks: de
 Filename: "{app}\OpenGallery.exe"; Description: "Open the gallery now"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
-; The user's copy of the collection, which the app makes when it first runs.
+; The user's copy of the collection, their settings and any images they kept.
 Type: filesandordirs; Name: "{localappdata}\Open Gallery"
 
 [Code]

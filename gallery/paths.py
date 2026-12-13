@@ -16,6 +16,7 @@ SHIPPED_DATABASE = PROGRAM_DIR / "data" / "gallery.db"
 USER_DIR = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "Open Gallery"
 DATABASE = USER_DIR / "gallery.db" if INSTALLED else SHIPPED_DATABASE
 IMAGES = DATABASE.parent / "images"  # copies of images, if the user keeps any
+SETTINGS = DATABASE.parent / "settings.json"  # the user's choices
 
 
 def install_collection(shipped: Path = SHIPPED_DATABASE, database: Path = DATABASE) -> bool:

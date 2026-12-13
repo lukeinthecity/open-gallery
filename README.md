@@ -10,7 +10,7 @@ Each entry gives the maker, ownership history, rights and a short description, w
 
 ![The entry for Twilight in the Wilderness by Frederic Edwin Church](docs/images/entry.png)
 
-Version 0.2.0 is in progress: see [what's next](docs/ROADMAP.md).
+The newest version is 0.2.0. See [what's next](docs/ROADMAP.md).
 
 ## Install
 
@@ -21,7 +21,7 @@ You need 64-bit Windows 10 or 11 and an internet connection. It has been tested 
 
 The installer isn't digitally signed, so Windows may show "Windows protected your PC". To continue, choose **More info**, then **Run anyway**.
 
-Images load from the museums and Wikimedia Commons as you look at them. They are not stored in the app.
+Images load from the museums and Wikimedia Commons as you look at them. The app comes without them. If you choose **Keep copies of the images on this computer** in Settings, it saves them so that the gallery also works without the internet.
 
 ## What gets in
 
