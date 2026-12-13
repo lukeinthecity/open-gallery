@@ -2,16 +2,13 @@
 
 A Windows desktop app that hangs openly shared art and historical images from museums on one large wall. You can pan and zoom around it, then open any work to read about it. It is inspired by the encyclopedia programs that came on a disc, where one entry led you to the next.
 
-The collection has 116 works from four museums:
+![The whole wall, with works in rows under headings by period](docs/images/wall.png)
 
-| Museum | Works |
-| --- | --- |
-| The Cleveland Museum of Art | 59 |
-| The Metropolitan Museum of Art | 24 |
-| Art Institute of Chicago | 18 |
-| Wellcome Collection | 15 |
+The works come from museums that share their collections openly. The [user manual](docs/MANUAL.md) explains how to use the app and has the [definitive list of sources](docs/MANUAL.md#sources).
 
 Each entry gives the maker, ownership history, rights and a short description, with links to the sources. Where the open data has no ownership history, the entry says so.
+
+![The entry for Twilight in the Wilderness by Frederic Edwin Church](docs/images/entry.png)
 
 ## Install
 
@@ -63,14 +60,14 @@ No API keys are needed. The scripts make requests slowly to respect the servers'
 
 1. Install the build packages: `.\.venv\Scripts\python.exe -m pip install -r requirements-build.txt`
 2. Install [Inno Setup](https://jrsoftware.org/isdl.php) 6 or 7.
-3. Set the version in `gallery/__init__.py`.
-4. Run `.\.venv\Scripts\python.exe build.py`. The installer is left in `dist`.
+3. Set the version in `gallery/__init__.py` and at the top of `docs/MANUAL.md`, and add a line to the manual's list of changes.
+4. Run `.\.venv\Scripts\python.exe build.py`. The installer and the manual as a PDF are left in `dist`. `make_manual.py` makes only the PDF, using Microsoft Edge.
 
 The build stops if a test fails or if any entry hasn't passed its check.
 
 ## Licence and credits
 
-The code is under the [MIT licence](LICENSE). The images, descriptions and museum data are not covered by it: see [CREDITS.md](CREDITS.md).
+The code is under the [MIT licence](LICENSE). The images, descriptions and museum data are not covered by it: see the [list of sources](docs/MANUAL.md#sources). [CREDITS.md](CREDITS.md) lists the software used.
 
 The code was written with Claude Code, an AI coding tool made by Anthropic, under a person's direction. It may contain mistakes. The descriptions of works come from the museums and Wikipedia.
 

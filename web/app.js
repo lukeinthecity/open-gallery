@@ -128,16 +128,17 @@ document.getElementById("arrange").addEventListener("click", (event) => {
   if (by) setArrangement(by);
 });
 
-const about = document.getElementById("about");
-
-document.getElementById("open-about").addEventListener("click", () => {
-  about.showModal();
-  about.querySelector(".info").focus();
-});
-document.getElementById("close-about").addEventListener("click", () => about.close());
-about.addEventListener("click", (event) => {
-  if (event.target === about) about.close();
-});
+for (const name of ["about", "help"]) {
+  const notice = document.getElementById(name);
+  document.getElementById(`open-${name}`).addEventListener("click", () => {
+    notice.showModal();
+    notice.querySelector(".info").focus(); // so the arrow keys scroll the text
+  });
+  document.getElementById(`close-${name}`).addEventListener("click", () => notice.close());
+  notice.addEventListener("click", (event) => {
+    if (event.target === notice) notice.close();
+  });
+}
 
 // The version, and when the collection was last checked as a whole.
 function describeCollection(version) {

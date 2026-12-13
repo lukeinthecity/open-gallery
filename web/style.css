@@ -115,19 +115,24 @@ aside {
   flex-direction: column;
 }
 
-#open-about {
+#program {
+  display: flex;
+  border-top: 1px solid var(--wall-edge);
+}
+
+#program button {
+  flex: 1;
   padding: 12px 20px;
   border: 0;
-  border-top: 1px solid var(--wall-edge);
   background: none;
   text-align: left;
 }
 
-#open-about:hover {
+#program button:hover {
   background: var(--wall);
 }
 
-#open-about:focus-visible {
+#program button:focus-visible {
   outline-offset: -3px;
 }
 
@@ -312,7 +317,7 @@ aside {
   background: var(--wall-edge);
 }
 
-/* One work's entry */
+/* One work's entry, and the Help and About notices */
 
 #entry {
   width: min(1320px, 95vw);
@@ -325,7 +330,7 @@ aside {
   color: var(--ink);
 }
 
-#about {
+.notice {
   width: min(640px, 92vw);
   max-height: 88vh;
   padding: 0;
@@ -334,18 +339,30 @@ aside {
   color: var(--ink);
 }
 
-#about[open] {
+.notice[open] {
   display: grid;
   grid-template-rows: minmax(0, 1fr);
 }
 
-#about p,
-#about li {
+.notice p,
+.notice li,
+.notice td {
   line-height: 1.55;
 }
 
-#about p {
+.notice p {
   margin-bottom: 10px;
+}
+
+.notice b,
+.notice th {
+  font-weight: 600;
+}
+
+.notice th {
+  padding: 3px 24px 3px 0;
+  text-align: left;
+  white-space: nowrap;
 }
 
 #entry[open] {

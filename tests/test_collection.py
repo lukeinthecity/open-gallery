@@ -17,7 +17,7 @@ class SharingRule(unittest.TestCase):
     def test_only_open_rights_are_accepted(self):
         for rights in OPEN_RIGHTS:
             make_work(rights=rights)
-        for rights in ("V&A terms of use", "CC BY-NC 4.0", "CC BY-ND 4.0", "", None):
+        for rights in ("Museum terms of use", "CC BY-NC 4.0", "CC BY-ND 4.0", "", None):
             with self.subTest(rights=rights), self.assertRaises(Skip):
                 make_work(rights=rights)
 

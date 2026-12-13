@@ -27,7 +27,10 @@
   </header>
   <aside>
     <nav id="index" aria-label="Sections of the wall"></nav>
-    <button type="button" id="open-about" aria-haspopup="dialog">About</button>
+    <div id="program">
+      <button type="button" id="open-about" aria-haspopup="dialog">About</button>
+      <button type="button" id="open-help" aria-haspopup="dialog">Help</button>
+    </div>
   </aside>
   <main id="wall" aria-label="Gallery wall">
     <div id="hang"></div>
@@ -39,7 +42,59 @@
     </div>
   </main>
   <dialog id="entry" aria-labelledby="entry-title"></dialog>
-  <dialog id="about" aria-labelledby="about-title">
+  <dialog id="help" class="notice" aria-labelledby="help-title">
+    <div class="info" tabindex="-1">
+      <div class="entry-bar"><button type="button" id="close-help">Close</button></div>
+      <h2 id="help-title">Help</h2>
+
+      <h3>Move around the wall</h3>
+      <ul>
+        <li>Drag the wall to move it.</li>
+        <li>Turn the mouse wheel, or pinch on a touchpad or touchscreen, to zoom. Captions appear when you are close enough to read them.</li>
+        <li>Choose <b>Whole wall</b> at the bottom right to see everything again.</li>
+      </ul>
+
+      <h3>Find works</h3>
+      <ul>
+        <li><b>Period</b>, <b>Place</b>, <b>Maker</b> and <b>Museum</b> at the top rearrange the wall.</li>
+        <li>Choose a name in the list on the left to go to that part of the wall.</li>
+        <li>Type in the search box to show only the works that contain all your words. It looks in titles, makers, places, dates, materials, descriptions, museums and museum numbers. Accents don't matter. Clear the box to bring every work back.</li>
+      </ul>
+
+      <h3>Read an entry</h3>
+      <ul>
+        <li>Click a picture to open its entry. Click outside the entry, or choose <b>Close</b>, to return to the wall.</li>
+        <li>The buttons under the title take you to the work's period, place or maker on the wall.</li>
+        <li>Choose one of the related works to open it. <b>Back</b> returns to the one before.</li>
+        <li>Links open in your web browser.</li>
+      </ul>
+
+      <h3>What the notes mean</h3>
+      <ul>
+        <li><b>Matches the live record</b>: the section agreed with its source on the date shown.</li>
+        <li><b>Updated to match the live record</b>: the source had changed, so the entry was changed too.</li>
+        <li><b>Nothing given in the live record</b>: the source has no information for that section.</li>
+        <li><b>See rights note</b>, under a picture: the sources differ about rights. Read “Usage and rights” in the entry.</li>
+      </ul>
+
+      <h3>Keyboard</h3>
+      <table>
+        <tr><th scope="row">Arrow keys</th><td>Move the wall, or scroll an open entry</td></tr>
+        <tr><th scope="row">+ and −</th><td>Zoom in and out</td></tr>
+        <tr><th scope="row">0</th><td>Show the whole wall</td></tr>
+        <tr><th scope="row">Tab</th><td>Go to the next button or work</td></tr>
+        <tr><th scope="row">Enter</th><td>Open the selected work</td></tr>
+        <tr><th scope="row">Esc</th><td>Close an entry, Help or About</td></tr>
+      </table>
+
+      <h3>If images don't appear</h3>
+      <p>Images come from the museums and Wikimedia Commons, so you need an internet connection. “Image unavailable” means that one couldn't be loaded. Check your connection, then close the app and open it again. The text of every entry works without the internet.</p>
+
+      <h3>Read more</h3>
+      <p>The full manual, with the list of sources, is in the Start menu as <b>Open Gallery Manual</b>.</p>
+    </div>
+  </dialog>
+  <dialog id="about" class="notice" aria-labelledby="about-title">
     <div class="info" tabindex="-1">
       <div class="entry-bar"><button type="button" id="close-about">Close</button></div>
       <h2 id="about-title">About Open Gallery</h2>

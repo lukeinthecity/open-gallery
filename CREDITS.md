@@ -1,35 +1,15 @@
 # Credits
 
-The [MIT licence](LICENSE) covers this project's code. It does not cover the material below, which is stored in `data/gallery.db` or loaded from its source. Each entry in the app links to its own sources.
+The MIT licence covers this project's code. It does not cover the images, descriptions and facts about the works, which come from museums, Wikipedia, Wikimedia Commons and Wikidata.
 
-## Images
+## Works
 
-No artwork images are stored in this repository or in the app. They load from these places:
+The user manual has the definitive list of sources, with their licences:
+[github.com/lukeinthecity/open-gallery/blob/main/docs/MANUAL.md#sources](https://github.com/lukeinthecity/open-gallery/blob/main/docs/MANUAL.md#sources)
 
-| Museum | Works | Image comes from | Marked as |
-| --- | --- | --- | --- |
-| [The Cleveland Museum of Art](https://www.clevelandart.org/) | 59 | The museum | CC0 |
-| [The Metropolitan Museum of Art](https://www.metmuseum.org/) | 24 | The museum | CC0 |
-| [Art Institute of Chicago](https://www.artic.edu/) | 18 | Wikimedia Commons | Public domain (16), CC0 (2) |
-| [Wellcome Collection](https://wellcomecollection.org/) | 15 | The museum | Public Domain Mark |
+Each entry in the app also names its own sources and links to them.
 
-## Descriptions
-
-| Works | Text from | Licence |
-| --- | --- | --- |
-| Cleveland, 59 | The museum | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| Chicago, 14 | The museum | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| Chicago, 4 | The museum | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| The Met, 24 | Wikipedia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| Wellcome, 15 | The museum | Not stated in the records. Wellcome's websites say their content is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) except where otherwise noted. |
-
-The Wikipedia texts are excerpts, and long ones are shortened. Each entry links to the exact version quoted, whose history lists its authors. If you reuse these texts, the licence asks you to credit them and share changes under the same terms.
-
-Formatting has been removed from the museums' texts.
-
-## Facts
-
-Titles, makers, dates, materials and ownership history come from the museums' open data. Some ownership history and links come from [Wikidata](https://www.wikidata.org/), which is CC0. The entry says where ownership history came from.
+The app contains no artwork images: they load from their sources. The screenshots in `docs/images` do show works from the collection. All of those are marked CC0, public domain or Public Domain Mark.
 
 ## Software
 

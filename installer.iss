@@ -41,6 +41,7 @@ Source: "{#AppFiles}\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
 
 [Icons]
 Name: "{autoprograms}\Open Gallery"; Filename: "{app}\OpenGallery.exe"
+Name: "{autoprograms}\Open Gallery Manual"; Filename: "{app}\Open Gallery Manual.pdf"
 Name: "{autodesktop}\Open Gallery"; Filename: "{app}\OpenGallery.exe"; Tasks: desktopicon
 
 [Run]

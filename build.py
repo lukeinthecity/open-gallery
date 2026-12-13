@@ -1,8 +1,9 @@
 """Test the app, package it and build its Windows installer.
 
 Usage: python build.py
-Needs the packages in requirements-build.txt and Inno Setup 6 or 7, either
-installed or unpacked into .tools/inno. The installer is left in dist/.
+Needs the packages in requirements-build.txt, Microsoft Edge, and Inno Setup 6 or 7,
+either installed or unpacked into .tools/inno. The installer and the manual are left
+in dist/.
 """
 
 import os
@@ -12,6 +13,7 @@ import sys
 from importlib import metadata
 from pathlib import Path
 
+import make_manual
 from gallery import __version__, db
 
 ROOT = Path(__file__).resolve().parent
@@ -114,6 +116,7 @@ def main() -> None:
         ROOT / "main.py",
     )
     add_licenses(APP / "licenses")
+    shutil.copy(make_manual.make(), APP / "Open Gallery Manual.pdf")
     run("Open the packaged app and check it", APP / "OpenGallery.exe", "--check")
     run(
         "Build the installer",
