@@ -1,6 +1,6 @@
 # Open Gallery user manual
 
-Version 0.2.0, updated 13 December 2026. The version is that of the app it describes. If the [Releases page](https://github.com/lukeinthecity/open-gallery/releases) still offers an older one, use the manual that was installed with it.
+Version 0.3.0, updated 13 December 2026. The version is that of the app it describes. If the [Releases page](https://github.com/lukeinthecity/open-gallery/releases) still offers an older one, use the manual that was installed with it.
 
 - [Install, update and remove](#install-update-and-remove)
 - [The wall](#the-wall)
@@ -27,7 +27,9 @@ You need 64-bit Windows 10 or 11 and an internet connection. The app has been te
 
 The installer isn't digitally signed, so Windows may show "Windows protected your PC". To continue, choose **More info**, then **Run anyway**.
 
-**To update,** close the app, then download and run the newer installer. You don't need to remove the old version. New works and corrections to entries also arrive this way: the app doesn't update its collection by itself.
+**To update,** close the app, then download and run the newer installer. You don't need to remove the old version, and your settings and saved images are kept. New works and corrections to entries also arrive this way: the app doesn't update its collection by itself.
+
+**To find out whether there is a newer version,** choose **Settings** at the bottom left, then **Check for a newer version**. The app asks GitHub, where Open Gallery is published, for the number of the newest version and tells you whether you have it. It doesn't download or install anything.
 
 **To remove,** open Windows **Settings**, then **Apps**, then **Installed apps**. Find Open Gallery and choose **Uninstall**. This also deletes the app's copy of the collection, your settings and any images it has saved.
 
@@ -102,7 +104,7 @@ Images normally load from the museums and Wikimedia Commons as you look at them.
 | Normal images | The images shown on the wall | About 32 MB |
 | Large images too | Also the sharper images shown close up and in entries | About 375 MB in all |
 
-![Settings, with large images chosen and 299 of 430 images saved](images/settings.png)
+![Settings, with normal images chosen and 21 of 215 images saved](images/settings.png)
 
 The app saves the images in the background and shows how far it has got. On a fast connection it takes about five minutes for normal images, and about as long again for large ones. You can carry on using the gallery or close Settings meanwhile. If you close the app before it has finished, it carries on the next time you open the app.
 
@@ -147,6 +149,8 @@ A match can't prove that the source is right. Copyright also differs between cou
 ## If something goes wrong
 
 **"Image unavailable", or empty frames.** Images come from the museums and Wikimedia Commons, so you need an internet connection unless you have [kept copies of them](#keep-images-on-your-computer). Check your connection, then close the app and open it again. If only one image is missing, its source may be unavailable for now. The text of every entry works without the internet.
+
+**"The app couldn't check" in Settings.** GitHub couldn't be reached or was busy when you chose **Check for a newer version**. Check your internet connection and try again later, or look at the [Releases page](https://github.com/lukeinthecity/open-gallery/releases) yourself.
 
 **"Saving stopped" in Settings.** The app couldn't write the images to your computer. The message says why. The usual reason is that the disk is nearly full. Free some space, then choose **Try again**.
 
@@ -243,5 +247,6 @@ The J. Paul Getty Museum and the National Gallery of Art ask for a credit when y
 
 | Version | Date | Changes |
 | --- | --- | --- |
+| 0.3.0 | 13 December 2026 | Added Check for a newer version to Settings |
 | 0.2.0 | 13 December 2026 | Added the J. Paul Getty Museum, the Rijksmuseum and the National Gallery of Art to the sources. Added Settings, for keeping images on your computer. |
 | 0.1.0 | 13 December 2026 | First version |

@@ -92,6 +92,9 @@
       <h3>Use the gallery without the internet</h3>
       <p>Choose <b>Settings</b> at the bottom left, then <b>Keep copies of the images on this computer</b>. The app saves the images in the background and shows how far it has got. When it has finished, the gallery works without the internet. You can switch this off, or delete the copies, in the same place.</p>
 
+      <h3>Get a newer version</h3>
+      <p>New works and corrections come with new versions. Choose <b>Settings</b>, then <b>Check for a newer version</b>. If there is one, download its installer from the Releases page, close Open Gallery and run it. You don't need to remove this version first, and your settings and saved images are kept.</p>
+
       <h3>If images don't appear</h3>
       <p>Images come from the museums and Wikimedia Commons, so you need an internet connection unless you have kept copies of them. “Image unavailable” means that one couldn't be loaded. Check your connection, then close the app and open it again. The text of every entry works without the internet.</p>
 
@@ -120,6 +123,12 @@
         <button type="button" id="delete-images" hidden>Delete the saved images</button>
       </p>
       <p class="source">Saving carries on in the background while the app is open, and picks up where it stopped the next time. Switching it off keeps the copies already saved. Removing Open Gallery from the computer deletes them.</p>
+
+      <h3>Newer versions</h3>
+      <p>New works and corrections come with new versions of Open Gallery. The app doesn't look for them by itself.</p>
+      <p class="actions"><button type="button" id="check-update">Check for a newer version</button></p>
+      <p id="update-status" role="status"></p>
+      <p class="source">This asks GitHub, where Open Gallery is published, for the number of the newest version. Nothing is downloaded or installed.</p>
     </div>
   </dialog>
   <dialog id="about" class="notice" aria-labelledby="about-title">
@@ -145,7 +154,7 @@
 
       <h3>What it does on your computer</h3>
       <p>The text of the collection is installed with the app. Images load from the museums and Wikimedia Commons as you look at them. Nothing more is saved unless you choose <b>Keep copies of the images on this computer</b> in Settings, which is off to begin with. The copies are then kept in the app's own folder, and removing the app deletes them.</p>
-      <p>Open Gallery collects no information about you. The museums and Wikimedia Commons see your internet address when an image loads, as any website does.</p>
+      <p>Open Gallery collects no information about you. The museums and Wikimedia Commons see your internet address when an image loads, as any website does. So does GitHub if you choose <b>Check for a newer version</b> in Settings. The app contacts nobody else.</p>
 
       <h3>Made with Claude Code</h3>
       <p>This program's code was written with Claude Code, an AI coding tool made by Anthropic, under a person's direction. It may contain mistakes. The descriptions of works were not written by AI for this program: they come from the museums and Wikipedia, as credited in each entry.</p>

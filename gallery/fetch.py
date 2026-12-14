@@ -41,10 +41,10 @@ class _SecureRedirects(HTTPRedirectHandler):
 urlopen = build_opener(_SecureRedirects).open
 
 
-def get_json(url: str, params: dict | None = None, pause: float = 0.2) -> dict:
+def get_json(url: str, params: dict | None = None, pause: float = 0.2, wait: Wait | None = None) -> dict:
     if params:
         url = f"{url}?{urlencode(params)}"
-    return json.loads(_get(url, {"Accept": "application/json"}, pause))
+    return json.loads(_get(url, {"Accept": "application/json"}, pause, wait=wait))
 
 
 def get_rows(url: str) -> Iterator[dict[str, str]]:

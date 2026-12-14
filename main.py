@@ -5,7 +5,7 @@ import time
 
 import webview
 
-from gallery import __version__, db, pages, paths
+from gallery import __version__, db, pages, paths, updates
 from gallery.keeper import Keeper
 
 WEB_DIR = paths.PROGRAM_DIR / "web"
@@ -41,6 +41,9 @@ def make_api(keeper: Keeper) -> object:
 
         def delete_images(self) -> dict:
             return keeper.delete()
+
+        def check_for_update(self) -> dict:
+            return updates.check()
 
     return Api()
 

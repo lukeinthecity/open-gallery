@@ -1,4 +1,4 @@
-// Settings: whether copies of the images are kept on this computer.
+// Settings: whether copies of the images are kept on this computer, and a check for a newer version.
 // The app does the saving (gallery/keeper.py); this shows the choices and how far it has got.
 
 const settingsNotice = document.getElementById("settings");
@@ -79,7 +79,39 @@ deleteImages.addEventListener("click", async () => {
   useSavedImages();
 });
 document.getElementById("open-settings").addEventListener("click", () => askAboutImages("image_settings"));
+
+// Whether there is a newer version. The app only asks and says: the user fetches it from the Releases page.
+const checkUpdate = document.getElementById("check-update");
+const updateStatus = document.getElementById("update-status");
+
+function showUpdate(found) {
+  const page = link("the Releases page", found.page);
+  if (found.problem) {
+    updateStatus.replaceChildren(`The app couldn't check: ${found.problem}. Try again later, or look on `, page, ".");
+  } else if (found.newer) {
+    updateStatus.replaceChildren(
+      `Version ${found.newest} is available. You have ${found.current}. Get it from `,
+      page,
+      ", then close Open Gallery and run the installer.",
+    );
+  } else {
+    updateStatus.textContent = `You have the newest version, ${found.current}.`;
+  }
+}
+
+checkUpdate.addEventListener("click", async () => {
+  checkUpdate.disabled = true;
+  updateStatus.textContent = "Asking GitHub…";
+  try {
+    showUpdate(await window.pywebview.api.check_for_update());
+  } catch (error) {
+    console.error(error);
+    updateStatus.textContent = "That didn't work. Close Settings, then try again.";
+  }
+  checkUpdate.disabled = false;
+});
 settingsNotice.addEventListener("close", () => {
   clearTimeout(statusTimer);
+  updateStatus.textContent = ""; // an old answer would be stale the next time
   useSavedImages(); // any saved meanwhile
 });

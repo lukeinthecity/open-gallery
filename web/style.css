@@ -428,8 +428,21 @@ aside {
   background: #fff;
 }
 
-.actions button:hover {
+.actions button:hover:enabled {
   border-color: var(--link);
+}
+
+.actions button:disabled {
+  color: var(--quiet);
+  cursor: default;
+}
+
+#update-status {
+  font-weight: 600;
+}
+
+#update-status a {
+  font-weight: 400;
 }
 
 #entry[open] {

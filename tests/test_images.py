@@ -308,7 +308,8 @@ class Choices(Folder):
         api = main.make_api(keeper)
         self.assertEqual(
             {name for name in dir(api) if not name.startswith("_")},
-            {"list_works", "version", "saved_images", "image_settings", "keep_images", "delete_images"},
+            {"list_works", "version", "saved_images", "image_settings", "keep_images", "delete_images",
+             "check_for_update"},
         )
         for keep, large in ((1, 0), ("true", False), (None, None), (True, "https://example.org/")):
             with self.subTest(keep=keep, large=large), self.assertRaises(ValueError):
