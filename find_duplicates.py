@@ -4,6 +4,7 @@ Usage: python find_duplicates.py
 import_works.py runs this too, so it is only needed on its own after an interruption.
 """
 
+import sys
 from http.client import HTTPException
 
 from gallery import db
@@ -13,6 +14,7 @@ from gallery.fingerprint import fingerprint
 
 
 def main() -> None:
+    sys.stdout.reconfigure(errors="replace")  # a title may have letters this console can't show
     works = db.load_works()
     db.drop_unused_fingerprints()
     known = db.load_fingerprints()

@@ -5,16 +5,21 @@ Open Gallery 0.3.0 is in progress. The newest installer, 0.2.0, is on the [Relea
 ## Done for 0.3.0
 
 - **Check for a newer version**, a button in Settings. It asks GitHub for the number of the newest version and says whether you have it. It doesn't download or install anything, because the installer isn't signed and the app couldn't tell a real one from a fake.
+- **More from the museums already here.** The Metropolitan Museum of Art's works are now chosen from those that Wikipedia writes about, with no department taking more than its share: 53 more, from eleven departments. The Rijksmuseum has 75 of its Top 100, up from 45.
+- **The Walters Art Museum, Baltimore.** Its images are CC0, marked on each work's page. Its own descriptions are under the GNU Free Documentation License and are not used: Wikipedia supplies them, as for the National Gallery of Art.
+- **The National Museum of Asian Art**, the Smithsonian's, chosen to fill a gap: 30 works from Japan, China, India, Korea, Indonesia, Thailand and Iraq. Its images and its texts are CC0, marked on each record. The Smithsonian's API needs a key, so the app reads its data files.
+- **A script for the manual's pictures**, `make_pictures.py`.
+- **A test of the rule for what gets in**, applied to every work in the collection: an image marked CC0, public domain or Public Domain Mark, and a description under an open licence.
+
+The collection has 348 works from nine museums, and the wall is less lopsided than it was. France, the Low Countries and Italy had 131 of 215 works and now have 174 of 348. Japan went from 2 works to 18, China from 7 to 17, India from 5 to 12 and Korea from 1 to 7.
 
 ## Still to do for 0.3.0
 
-The wall is lopsided: 131 of its 215 works are from France, the Low Countries or Italy, against 2 from Japan and 1 each from Korea, Nigeria and Mexico. The first three items are about breadth, not numbers.
+1. **Install 0.3.0 over 0.2.0**, to test updating from one version to the next. Settings and saved images should be kept.
 
-1. **More from the museums already here.** The Metropolitan Museum of Art's import asks only for highlighted paintings, though its open collection also covers Asian, Islamic, Egyptian, African and American art. It has no descriptions, so only works that Wikipedia covers can come in. The Rijksmuseum's Top 100 has about 107 usable works, of which 45 are in.
-2. **The Walters Art Museum, Baltimore.** Its images are CC0, but its website puts its longer descriptions under the GNU Free Documentation License. Take the images and use Wikipedia for the text, as for the National Gallery of Art, so that the licence isn't needed. It would add manuscripts and Islamic and Asian art.
-3. **One new museum that fills a gap.** The Smithsonian's National Museum of Asian Art and the Minneapolis Institute of Art are the first to look at. Neither's terms have been checked yet. The Smithsonian's API needs a key, which this project avoids, so it depends on whether its data files will do.
-4. **A script for the manual's pictures.** They have to be retaken for every release, and are made with a throwaway script each time.
-5. **Install 0.3.0 over 0.2.0**, to test updating from one version to the next. Settings and saved images should be kept.
+## To decide
+
+- **The Minneapolis Institute of Art.** It has far more Asian and African art than any museum here, and its records mark many images as public domain. But its terms also say that images are for limited non-commercial and educational use. It stays out unless the museum makes clear which applies.
 
 ## Done in 0.2.0
 
@@ -39,4 +44,7 @@ The wall is lopsided: 131 of its 215 works are from France, the Low Countries or
 ## Known limits
 
 - Checking the National Gallery of Art's works downloads its data files each time, about 220 MB.
+- Choosing the Metropolitan Museum of Art's works takes about eight minutes. Its server turns away a program that asks quickly.
+- Checking the Walters Art Museum's works reads each work's page on its website, as only the page says whether a picture is open. If the page is redesigned, the checks fail until `gallery/walters.py` is brought up to date. They can't pass by mistake.
+- Africa, the Islamic world and the Americas are still thin. The museums here have few such works that either they or Wikipedia describe under an open licence.
 - The Rijksmuseum gives some places and makers' notes in Dutch only, such as "Neurenberg".

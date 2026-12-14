@@ -4,6 +4,7 @@ Usage: python verify_works.py [--source met]
 """
 
 import argparse
+import sys
 
 from gallery import db
 from gallery.sources import SOURCES
@@ -11,6 +12,7 @@ from gallery.verify import verify
 
 
 def main() -> None:
+    sys.stdout.reconfigure(errors="replace")  # a title may have letters this console can't show
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--source", choices=SOURCES, action="append", help="only this museum (repeatable)")
     args = parser.parse_args()

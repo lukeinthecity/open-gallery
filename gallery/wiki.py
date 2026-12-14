@@ -25,6 +25,8 @@ COLLECTIONS = {
     "getty": "Q731126",
     "rijksmuseum": "Q190804",
     "nga": "Q214867",
+    "walters": "Q210081",
+    "asianart": "Q1075126",  # Wikidata files the works under the Freer Gallery of Art, one of the museum's two parts
 }
 ANONYMOUS = "Q4233718"
 COLLECTION, INVENTORY_NUMBER, COPYRIGHT_STATUS = "P195", "P217", "P6216"
@@ -70,6 +72,34 @@ def enrich(works: list[Work]) -> dict[tuple[str, str], Evidence]:
             commons_license=licenses.get(work.wikidata_id),
         )
     return evidence
+
+
+def written_about(search: str, museum: str) -> dict[str, dict]:
+    """Wikidata records of a museum's works that have an English Wikipedia article.
+
+    `search` finds the articles, such as those in a category. Only records that
+    name the museum as the work's collection are kept. Those with articles in
+    the most languages come first.
+    """
+    items, more = set(), {}
+    while more is not None:
+        data = _ask(WIKIPEDIA, {
+            "action": "query", "generator": "search", "gsrsearch": search, "gsrlimit": 500,
+            "prop": "pageprops", "ppprop": "wikibase_item", "formatversion": 2,
+        } | more)
+        pages = data.get("query", {}).get("pages", [])
+        items |= {page["pageprops"]["wikibase_item"] for page in pages if page.get("pageprops")}
+        more = data.get("continue")
+    held = {
+        item: entity for item, entity in _entities(items, "claims|sitelinks").items()
+        if museum in {value["id"] for value in values(entity, COLLECTION)}
+    }
+    return dict(sorted(held.items(), key=lambda found: (-len(found[1].get("sitelinks", {})), found[0])))
+
+
+def values(entity: dict, prop: str) -> list:
+    """What a Wikidata record states for a property, leaving out what editors have marked as wrong."""
+    return [_value(claim) for claim in _claims(entity, prop)]
 
 
 class WikiError(OSError):

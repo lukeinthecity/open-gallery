@@ -47,6 +47,11 @@ def get_json(url: str, params: dict | None = None, pause: float = 0.2, wait: Wai
     return json.loads(_get(url, {"Accept": "application/json"}, pause, wait=wait))
 
 
+def get_text(url: str, pause: float = 0.2) -> str:
+    """A file of text, such as one with a record to a line."""
+    return _get(url, {}, pause).decode()
+
+
 def get_rows(url: str) -> Iterator[dict[str, str]]:
     """The rows of a large CSV file, by column name, read as it arrives and not held in memory.
 

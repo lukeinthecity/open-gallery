@@ -4,6 +4,7 @@ Usage: python import_works.py [--source met] [--limit 20]
 """
 
 import argparse
+import sys
 from collections import Counter
 
 import find_duplicates
@@ -26,6 +27,7 @@ def fetch(module, limit: int) -> list[Work]:
 
 
 def main() -> None:
+    sys.stdout.reconfigure(errors="replace")  # a title may have letters this console can't show
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--source", choices=SOURCES, action="append", help="only this museum (repeatable)")
     parser.add_argument("--limit", type=int, help="most works to fetch per museum")

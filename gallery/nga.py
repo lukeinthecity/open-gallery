@@ -83,18 +83,8 @@ def _written_about() -> dict[str, set[str]]:
 
     Those with articles in the most languages come first.
     """
-    pages = wiki._ask(wiki.WIKIPEDIA, {
-        "action": "query", "generator": "search", "gsrsearch": f'incategory:"{"|".join(CATEGORIES)}"',
-        "gsrlimit": 500, "prop": "pageprops", "ppprop": "wikibase_item", "formatversion": 2,
-    })["query"]["pages"]
-    items = {page["pageprops"]["wikibase_item"] for page in pages if page.get("pageprops")}
-    entities = wiki._entities(items, "claims|sitelinks")
-    held = {
-        item: {wiki._value(claim) for claim in wiki._claims(entity, wiki.INVENTORY_NUMBER)}
-        for item, entity in entities.items()
-        if ON_WIKIDATA in {wiki._value(claim)["id"] for claim in wiki._claims(entity, wiki.COLLECTION)}
-    }
-    return {item: held[item] for item in sorted(held, key=lambda item: (-len(entities[item].get("sitelinks", {})), item))}
+    found = wiki.written_about(f'incategory:"{"|".join(CATEGORIES)}"', ON_WIKIDATA)
+    return {item: set(wiki.values(entity, wiki.INVENTORY_NUMBER)) for item, entity in found.items()}
 
 
 def record(source_id: str) -> dict:

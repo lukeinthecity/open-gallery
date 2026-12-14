@@ -1,6 +1,6 @@
 # Open Gallery user manual
 
-Version 0.3.0, updated 13 December 2026. The version is that of the app it describes. If the [Releases page](https://github.com/lukeinthecity/open-gallery/releases) still offers an older one, use the manual that was installed with it.
+Version 0.3.0, updated 14 December 2026. The version is that of the app it describes. If the [Releases page](https://github.com/lukeinthecity/open-gallery/releases) still offers an older one, use the manual that was installed with it.
 
 - [Install, update and remove](#install-update-and-remove)
 - [The wall](#the-wall)
@@ -64,7 +64,7 @@ The app makes the period and place groups from the museums' dates and wording. W
 
 **Search** by typing in the box at the top. The wall then shows only the works that contain all your words. The search looks in titles, makers, places, dates, materials, descriptions, museums and museum numbers. Accents and capital letters don't matter. Clear the box to bring every work back.
 
-![A search for monet, showing 7 of 215 works](images/search.png)
+![A search for monet, showing 8 of 348 works](images/search.png)
 
 ## Read an entry
 
@@ -101,12 +101,12 @@ Images normally load from the museums and Wikimedia Commons as you look at them.
 
 | Choice | What is kept | Space needed |
 | --- | --- | --- |
-| Normal images | The images shown on the wall | About 32 MB |
-| Large images too | Also the sharper images shown close up and in entries | About 375 MB in all |
+| Normal images | The images shown on the wall | About 42 MB |
+| Large images too | Also the sharper images shown close up and in entries | About 520 MB in all |
 
-![Settings, with normal images chosen and 21 of 215 images saved](images/settings.png)
+![Settings, with normal images chosen and 21 of 348 images saved](images/settings.png)
 
-The app saves the images in the background and shows how far it has got. On a fast connection it takes about five minutes for normal images, and about as long again for large ones. You can carry on using the gallery or close Settings meanwhile. If you close the app before it has finished, it carries on the next time you open the app.
+The app saves the images in the background and shows how far it has got. On a fast connection it takes about five minutes for normal images, and about eight more for large ones. You can carry on using the gallery or close Settings meanwhile. If you close the app before it has finished, it carries on the next time you open the app.
 
 - **To stop saving,** clear **Keep copies of the images on this computer**. The copies already saved are kept, and the app still uses them.
 - **To get the space back,** choose **Delete the saved images**. This also stops the saving.
@@ -162,7 +162,7 @@ A match can't prove that the source is right. Copyright also differs between cou
 
 ## Sources
 
-This is the definitive list of where everything in the collection comes from. The collection has 215 works. A test in the project compares the numbers below with the collection, so the list can't fall behind it.
+This is the definitive list of where everything in the collection comes from. The collection has 348 works. A test in the project compares the numbers below with the collection, so the list can't fall behind it.
 
 ### Museums
 
@@ -170,11 +170,13 @@ Each work's title, maker, date, materials and credit line come from the museum t
 
 | Museum | Works | Open data service |
 | --- | --- | --- |
+| [The Metropolitan Museum of Art](https://www.metmuseum.org/) | 77 | [Collection API](https://metmuseum.github.io/) |
+| [Rijksmuseum](https://www.rijksmuseum.nl/en) | 75 | [Data services](https://data.rijksmuseum.nl/) |
 | [The Cleveland Museum of Art](https://www.clevelandart.org/) | 59 | [Open Access API](https://openaccess-api.clevelandart.org/) |
-| [Rijksmuseum](https://www.rijksmuseum.nl/en) | 45 | [Data services](https://data.rijksmuseum.nl/) |
 | [National Gallery of Art](https://www.nga.gov/) | 30 | [Open data](https://github.com/NationalGalleryOfArt/opendata) |
+| [National Museum of Asian Art](https://asia.si.edu/) | 30 | [Smithsonian Open Access](https://www.si.edu/openaccess) |
 | [J. Paul Getty Museum](https://www.getty.edu/museum/) | 24 | [Museum collection data](https://data.getty.edu/museum/collection/docs/) |
-| [The Metropolitan Museum of Art](https://www.metmuseum.org/) | 24 | [Collection API](https://metmuseum.github.io/) |
+| [The Walters Art Museum](https://thewalters.org/) | 20 | [Open data](https://github.com/WaltersArtMuseum/api-thewalters-org) |
 | [Art Institute of Chicago](https://www.artic.edu/) | 18 | [Public API](https://api.artic.edu/docs/) |
 | [Wellcome Collection](https://wellcomecollection.org/) | 15 | [Catalogue API](https://developers.wellcomecollection.org/docs/catalogue) |
 
@@ -192,26 +194,30 @@ These fill gaps that the museums' open data leaves, and are compared with the mu
 
 | Works held by | Works | Image from | Marked as |
 | --- | --- | --- | --- |
+| The Metropolitan Museum of Art | 77 | The museum | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Rijksmuseum | 75 | The museum | [Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/) |
 | The Cleveland Museum of Art | 59 | The museum | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| Rijksmuseum | 45 | The museum | [Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/) |
 | National Gallery of Art | 30 | The museum | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| National Museum of Asian Art | 30 | The museum | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | J. Paul Getty Museum | 24 | The museum | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| The Metropolitan Museum of Art | 24 | The museum | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| The Walters Art Museum | 20 | The museum | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Art Institute of Chicago | 16 | Wikimedia Commons | Public domain |
 | Art Institute of Chicago | 2 | Wikimedia Commons | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Wellcome Collection | 15 | The museum | [Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/) |
 
-The J. Paul Getty Museum and the National Gallery of Art ask for a credit when you reuse their images. Each entry gives the wording under **Usage and rights**.
+The J. Paul Getty Museum, the National Gallery of Art and the Walters Art Museum ask for a credit when you reuse their images. Each entry gives the wording under **Usage and rights**.
 
 ### Descriptions
 
 | Works held by | Works | Text from | Licence |
 | --- | --- | --- | --- |
+| The Metropolitan Museum of Art | 77 | Wikipedia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Rijksmuseum | 75 | The museum | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | The Cleveland Museum of Art | 59 | The museum | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| Rijksmuseum | 45 | The museum | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | National Gallery of Art | 30 | Wikipedia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| National Museum of Asian Art | 30 | The museum | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | J. Paul Getty Museum | 24 | The museum | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| The Metropolitan Museum of Art | 24 | Wikipedia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| The Walters Art Museum | 20 | Wikipedia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Art Institute of Chicago | 14 | The museum | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Art Institute of Chicago | 4 | The museum | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Wellcome Collection | 15 | The museum | Not stated |
@@ -220,24 +226,28 @@ The J. Paul Getty Museum and the National Gallery of Art ask for a credit when y
 - **Wellcome's records** don't state a licence for their descriptions. Its websites say their content is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) except where otherwise noted.
 - **Getty's texts** are © J. Paul Getty Trust.
 - **The Rijksmuseum's texts** are the labels it shows beside the works.
+- **The National Museum of Asian Art's texts** are the opening paragraphs of its labels.
 - **The National Gallery of Art's** open data has no descriptions, so all of its works here have one from Wikipedia.
+- **The Walters Art Museum's** own descriptions are under the GNU Free Documentation License, which has conditions. They are not used, so all of its works here have a description from Wikipedia.
 - **Formatting** has been removed from the museums' texts.
 
 ### Ownership history
 
 | Works held by | Works | History from |
 | --- | --- | --- |
+| The Metropolitan Museum of Art | 25 | Wikidata |
+| The Metropolitan Museum of Art | 52 | None given |
+| Rijksmuseum | 42 | The museum |
+| Rijksmuseum | 13 | Wikidata |
+| Rijksmuseum | 20 | None given |
 | The Cleveland Museum of Art | 58 | The museum |
 | The Cleveland Museum of Art | 1 | None given |
-| Rijksmuseum | 26 | The museum |
-| Rijksmuseum | 10 | Wikidata |
-| Rijksmuseum | 9 | None given |
 | National Gallery of Art | 29 | The museum |
 | National Gallery of Art | 1 | None given |
+| National Museum of Asian Art | 30 | The museum |
 | J. Paul Getty Museum | 23 | The museum |
 | J. Paul Getty Museum | 1 | None given |
-| The Metropolitan Museum of Art | 14 | Wikidata |
-| The Metropolitan Museum of Art | 10 | None given |
+| The Walters Art Museum | 20 | The museum |
 | Art Institute of Chicago | 18 | The museum |
 | Wellcome Collection | 15 | None given |
 
@@ -247,6 +257,6 @@ The J. Paul Getty Museum and the National Gallery of Art ask for a credit when y
 
 | Version | Date | Changes |
 | --- | --- | --- |
-| 0.3.0 | 13 December 2026 | Added Check for a newer version to Settings |
+| 0.3.0 | 14 December 2026 | Added Check for a newer version to Settings. Added the National Museum of Asian Art and the Walters Art Museum to the sources, and more works from the Metropolitan Museum of Art and the Rijksmuseum. |
 | 0.2.0 | 13 December 2026 | Added the J. Paul Getty Museum, the Rijksmuseum and the National Gallery of Art to the sources. Added Settings, for keeping images on your computer. |
 | 0.1.0 | 13 December 2026 | First version |

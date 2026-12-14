@@ -112,6 +112,9 @@ class Makers(unittest.TestCase):
             "Painted decoration attributed to Charles-Nicolas Dodin (French)": "Charles-Nicolas Dodin",
             "Attributed to the Brygos Painter (Greek)": "Brygos Painter",
             "Mary Cassatt (American)": "Mary Cassatt",
+            "Attributed here to Manohar (active 1582–ca. 1624)": "Manohar",
+            "Tawaraya Sotatsu 俵屋宗達 (fl. ca. 1600-1643)": "Tawaraya Sotatsu",
+            "Attributed to Hon'ami Koetsu 本阿弥光悦 (1558-1637)": "Hon'ami Koetsu",
         }.items():
             with self.subTest(maker=maker):
                 self.assertEqual(browse.maker_names([make_work(attribution=[maker])]), [name])

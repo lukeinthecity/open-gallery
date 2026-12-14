@@ -5,8 +5,11 @@ import unittest
 from collections import Counter
 
 from gallery import __version__, db, paths
+from gallery.work import OPEN_RIGHTS
 
 DOCS = paths.PROGRAM_DIR / "docs"
+# The licences a description may have. Images have their own rule: see OPEN_RIGHTS.
+TEXT_LICENCES = ("CC0", "CC BY 4.0", "CC BY-SA 4.0")
 
 
 def without_links(text: str) -> str:
@@ -58,6 +61,21 @@ class Sources(unittest.TestCase):
     def test_ownership_history(self):
         found = Counter((w.museum, origin(w.provenance_source)) for w in self.works)
         self.assertEqual(counts(table(self.manual, "Ownership history")), found)
+
+    def test_everything_in_the_collection_is_open_to_use(self):
+        """The rule for what gets in, applied to the collection that ships with the app."""
+        for work in self.works:
+            with self.subTest(work=f"{work.title} ({work.museum})"):
+                self.assertIn(work.rights, OPEN_RIGHTS)
+                if work.image_source:  # an image borrowed from Wikimedia Commons goes by its mark there
+                    self.assertIn(work.image_source.split(", ")[1], OPEN_RIGHTS)
+                self.assertTrue(work.blurb and work.blurb_source)
+                if work.blurb_license is None:
+                    # Only Wellcome's records state no licence for their text; the manual says what its website does.
+                    self.assertEqual(work.museum, "Wellcome Collection")
+                else:
+                    self.assertIn(work.blurb_license, TEXT_LICENCES)
+                    self.assertTrue(work.blurb_license_url)
 
     def test_wikis(self):
         used = {origin(s) for w in self.works for s in (w.image_source, w.blurb_source, w.provenance_source)}

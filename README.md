@@ -54,6 +54,7 @@ Other commands, each run with `.\.venv\Scripts\python.exe`:
 | `import_works.py` | Fetches works from the museums. Add `--source met` or `--limit 20` to narrow it. |
 | `verify_works.py` | Checks every saved work against its sources. Takes several minutes. |
 | `find_duplicates.py` | Looks for records of the same work. The import also runs this. |
+| `make_pictures.py` | Retakes the pictures in `docs/images` from the app itself. Needs the internet. |
 | `-m unittest` | Runs the tests. |
 
 No API keys are needed. The scripts make requests slowly to respect the servers' limits.
@@ -62,7 +63,7 @@ No API keys are needed. The scripts make requests slowly to respect the servers'
 
 1. Install the build packages: `.\.venv\Scripts\python.exe -m pip install -r requirements-build.txt`
 2. Install [Inno Setup](https://jrsoftware.org/isdl.php) 6 or 7.
-3. Set the version in `gallery/__init__.py` and at the top of `docs/MANUAL.md`, and add a line to the manual's list of changes.
+3. Set the version in `gallery/__init__.py` and at the top of `docs/MANUAL.md`, and add a line to the manual's list of changes. If the app's look or the collection has changed, run `make_pictures.py` and compare what it prints with the manual's captions.
 4. Run `.\.venv\Scripts\python.exe build.py`. The installer and the manual as a PDF are left in `dist`. `make_manual.py` makes only the PDF, using Microsoft Edge.
 
 The build stops if a test fails or if any entry hasn't passed its check.

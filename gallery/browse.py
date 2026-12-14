@@ -28,12 +28,15 @@ PLACES = {
     "Austria": "austria austrian vienna",
     "Britain": "britain british england english scotland scottish wales welsh london",
     "China": "china chinese shanxi",
+    "Cyprus": "cyprus cypriot",
     "Egypt": "egypt egyptian",
     "France": "france french paris saint-rémy-de-provence",
     "Germany": "germany german",
+    "Ghana": "ghana ghanaian akan asante",
     "Greece": "greece greek crete cretan",
     "India": "india indian tamil",
-    "Iran": "iran iranian persia persian",
+    "Indonesia": "indonesia indonesian java javanese",
+    "Iran": "iran iranian persia persian parthian elamite",
     "Iraq": "iraq iraqi assyrian babylonian mesopotamia",
     "Italy": "italy italian etruria etruscan florence",
     "Japan": "japan japanese",
@@ -49,9 +52,11 @@ PLACES = {
     "Russia": "russia russian",
     "Spain": "spain spanish",
     "Switzerland": "switzerland swiss",
+    "Thailand": "thailand thai",
     "Tibet and Nepal": "tibet tibetan nepal nepalese",
     "Turkey": "turkey turkish ottoman",
     "United States": "united states|america|american",
+    "Vietnam": "vietnam vietnamese",
 }
 PLACE_PATTERNS = {
     place: re.compile(r"(?<!\w)(" + (names if "|" in names else names.replace(" ", "|")) + r")(?!\w)", re.IGNORECASE)
@@ -102,7 +107,10 @@ def _maker(work: Work) -> str:
     name = re.split(r"[(,]", work.attribution[0])[0].strip()
     # "Cabinet by Jacques Dubois" and "Painted decoration attributed to Charles-Nicolas Dodin".
     name = re.sub(r"^[A-Z][a-z]+(?: [a-z]+)* (?:by|attributed to) (?:the )?", "", name)
-    name = re.sub(rf"^(?:made by|(?:{'|'.join(DOUBTS)})(?: to| by)?)\s+(?:the\s+)?", "", name, flags=re.IGNORECASE)
+    # "Attributed to", and one museum's "Attributed here to".
+    name = re.sub(rf"^(?:made by|(?:{'|'.join(DOUBTS)})(?: here)?(?: to| by)?)\s+(?:the\s+)?", "", name, flags=re.IGNORECASE)
+    # "Tawaraya Sotatsu 俵屋宗達": the name again in its own writing, which the wall's index can't be filed by.
+    name = re.sub(r"\s+[\u2E80-\u9FFF\uF900-\uFAFF]+$", "", name)
     return name or UNNAMED
 
 
