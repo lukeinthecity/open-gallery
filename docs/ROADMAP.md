@@ -1,8 +1,8 @@
 # What's next
 
-Open Gallery 0.3.0 is in progress. The newest installer, 0.2.0, is on the [Releases page](https://github.com/lukeinthecity/open-gallery/releases).
+Open Gallery 0.3.0 is the newest version. Its installer is on the [Releases page](https://github.com/lukeinthecity/open-gallery/releases).
 
-## Done for 0.3.0
+## Done in 0.3.0
 
 - **Check for a newer version**, a button in Settings. It asks GitHub for the number of the newest version and says whether you have it. It doesn't download or install anything, because the installer isn't signed and the app couldn't tell a real one from a fake.
 - **More from the museums already here.** The Metropolitan Museum of Art's works are now chosen from those that Wikipedia writes about, with no department taking more than its share: 53 more, from eleven departments. The Rijksmuseum has 75 of its Top 100, up from 45.
@@ -10,12 +10,9 @@ Open Gallery 0.3.0 is in progress. The newest installer, 0.2.0, is on the [Relea
 - **The National Museum of Asian Art**, the Smithsonian's, chosen to fill a gap: 30 works from Japan, China, India, Korea, Indonesia, Thailand and Iraq. Its images and its texts are CC0, marked on each record. The Smithsonian's API needs a key, so the app reads its data files.
 - **A script for the manual's pictures**, `make_pictures.py`.
 - **A test of the rule for what gets in**, applied to every work in the collection: an image marked CC0, public domain or Public Domain Mark, and a description under an open licence.
+- **Updating tested.** 0.3.0 was installed over 0.2.0, which brought in the new collection. It was then installed over itself with images saved, and the saved images were kept.
 
 The collection has 348 works from nine museums, and the wall is less lopsided than it was. France, the Low Countries and Italy had 131 of 215 works and now have 174 of 348. Japan went from 2 works to 18, China from 7 to 17, India from 5 to 12 and Korea from 1 to 7.
-
-## Still to do for 0.3.0
-
-1. **Install 0.3.0 over 0.2.0**, to test updating from one version to the next. Settings and saved images should be kept.
 
 ## To decide
 
@@ -38,7 +35,7 @@ The collection has 348 works from nine museums, and the wall is less lopsided th
 ## Not tested yet
 
 - Windows 10, and computers without Microsoft Edge WebView2
-- Updating from one version to the next, which is on the list above
+- An update that changes the collection while images are saved. Its two halves were tested apart: 0.2.0 to 0.3.0 with no images saved, and 0.3.0 over itself with images saved.
 - Keeping images while two windows of the app are open at once
 
 ## Known limits

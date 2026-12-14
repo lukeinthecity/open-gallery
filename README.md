@@ -10,7 +10,7 @@ Each entry gives the maker, ownership history, rights and a short description, w
 
 ![The entry for Twilight in the Wilderness by Frederic Edwin Church](docs/images/entry.png)
 
-Version 0.3.0 is in progress: see [what's next](docs/ROADMAP.md).
+The newest version is 0.3.0. See [what's next](docs/ROADMAP.md).
 
 ## Install
 
