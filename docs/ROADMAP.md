@@ -23,7 +23,7 @@ Open Gallery 0.2.0 is the newest version. Its installer is on the [Releases page
 ## Not tested yet
 
 - Windows 10, and computers without Microsoft Edge WebView2
-- Updating from 0.1.0 to a newer version
+- Updating from one version to the next
 - Keeping images while two windows of the app are open at once
 
 ## Known limits
