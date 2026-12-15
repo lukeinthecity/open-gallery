@@ -2,6 +2,18 @@
 
 Open Gallery 0.3.0 is the newest version. Its installer is on the [Releases page](https://github.com/lukeinthecity/open-gallery/releases).
 
+## To do for 0.4.0
+
+1. **Zoom in an entry.** When you open a work from the wall, its image should be zoomable, as the wall is. For 144 of the 348 works, the app asks the museum's server for an image no more than 1,600 pixels wide. Those servers can supply larger ones where the original is larger, which would give more to zoom into.
+2. **Move between entries.** Click the left or right side of the image, or press the left or right arrow key, to go to the work before or after. The order is that of the wall, so it changes with Period, Place, Maker and Museum.
+
+How they work together:
+
+- **Zoomed in,** dragging moves around the image. Clicks and the arrow keys go to another work only when the whole image is in view.
+- **With a search,** you move only through the works it found, as on the wall.
+- **At the first and last work,** you stop. It doesn't go round again.
+- **After opening a related work,** left and right carry on from that work's place on the wall. **Back** still returns to where you were.
+
 ## Done in 0.3.0
 
 - **Check for a newer version**, a button in Settings. It asks GitHub for the number of the newest version and says whether you have it. It doesn't download or install anything, because the installer isn't signed and the app couldn't tell a real one from a fake.
